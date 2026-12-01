@@ -1,0 +1,3840 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Up | بیدار شو، فکر کن، رشد کن</title>
+  <link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#F0B429">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    /* جلوگیری از چشمک‌زدن تم هنگام بارگذاری اولیه */
+    (function() {
+      try {
+        var saved = localStorage.getItem('brainup_v1_settings');
+        var theme = 'system';
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && parsed.theme) theme = parsed.theme;
+        }
+        var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    /* متغیرهای طراحی پاستیلی و حالت تاریک */
+    :root {
+      --bg-primary: #FFFDF8;
+      --bg-secondary: #FFFFFF;
+      --bg-tertiary: #F7F4EC;
+      --text-primary: #232528;
+      --text-secondary: #5C6066;
+      --text-muted: #888D94;
+      --border-color: #EAE4D7;
+
+      --pastel-yellow: #FFF2B8;
+      --pastel-yellow-strong: #F5DC6C;
+      --pastel-orange: #FFD1B8;
+      --pastel-orange-strong: #F5A378;
+      --pastel-pink: #F8D5E5;
+      --pastel-pink-strong: #E69CBE;
+      --pastel-green: #D5F0D2;
+      --pastel-green-strong: #8ED188;
+      --pastel-blue: #D9EAFB;
+      --pastel-blue-strong: #8CBDF0;
+      --pastel-gold: #F3E5B8;
+      --pastel-gold-strong: #DFC066;
+
+      --accent-primary: #F0B429;
+      --accent-text: #2A2108;
+      --danger-bg: #FFE2DC;
+      --danger-text: #9E2A1C;
+      --success-bg: #D5F0D2;
+      --success-text: #1E5E1A;
+
+      --shadow-sm: 0 2px 8px rgba(35, 37, 40, 0.05);
+      --shadow-md: 0 6px 20px rgba(35, 37, 40, 0.08);
+      --shadow-lg: 0 12px 32px rgba(35, 37, 40, 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --nav-height: 68px;
+      --sidebar-width: 250px;
+      --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #25272A;
+      --bg-secondary: #2F3236;
+      --bg-tertiary: #383C41;
+      --text-primary: #F5F6F8;
+      --text-secondary: #C5C9D0;
+      --text-muted: #9398A1;
+      --border-color: #41454B;
+
+      --pastel-yellow: #4A4326;
+      --pastel-yellow-strong: #C9A832;
+      --pastel-orange: #4F3629;
+      --pastel-orange-strong: #D47E53;
+      --pastel-pink: #4D323E;
+      --pastel-pink-strong: #C9769B;
+      --pastel-green: #2B4529;
+      --pastel-green-strong: #6AB564;
+      --pastel-blue: #293D4F;
+      --pastel-blue-strong: #639ED6;
+      --pastel-gold: #4A4125;
+      --pastel-gold-strong: #CFAF4E;
+
+      --accent-primary: #E6B33A;
+      --accent-text: #1F1906;
+      --danger-bg: #4F2622;
+      --danger-text: #FFB8B0;
+      --success-bg: #264724;
+      --success-text: #B8F0B4;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 14px;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 42px;
+      min-width: 42px;
+      border-radius: var(--radius-sm);
+      transition: transform 0.12s ease, background-color var(--transition), opacity var(--transition);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--pastel-blue-strong);
+      outline-offset: 2px;
+    }
+
+    /* چیدمان اصلی برنامه */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* سایدبار دسکتاپ */
+    .sidebar {
+      display: none;
+      width: var(--sidebar-width);
+      background-color: var(--bg-secondary);
+      border-left: 1px solid var(--border-color);
+      padding: 20px 14px;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 900px) {
+      .sidebar {
+        display: flex;
+      }
+      .main-wrapper {
+        margin-right: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        padding-bottom: 32px !important;
+      }
+      .bottom-nav {
+        display: none !important;
+      }
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-weight: bold;
+      text-align: right;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--pastel-yellow);
+      color: var(--text-primary);
+    }
+
+    /* بخش محتوای اصلی */
+    .main-wrapper {
+      flex: 1;
+      width: 100%;
+      padding-bottom: calc(var(--nav-height) + 24px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* هدر بالا */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-heading {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: bold;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .pill-coin {
+      background-color: var(--pastel-gold);
+    }
+
+    .pill-streak {
+      background-color: var(--pastel-orange);
+    }
+
+    /* کانتینر صفحات */
+    .page-container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* کارت‌ها و گریدها */
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-pastel-yellow { background-color: var(--pastel-yellow); border-color: transparent; }
+    .card-pastel-orange { background-color: var(--pastel-orange); border-color: transparent; }
+    .card-pastel-pink { background-color: var(--pastel-pink); border-color: transparent; }
+    .card-pastel-green { background-color: var(--pastel-green); border-color: transparent; }
+    .card-pastel-blue { background-color: var(--pastel-blue); border-color: transparent; }
+    .card-pastel-gold { background-color: var(--pastel-gold); border-color: transparent; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* دکمه‌های استاندارد */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-weight: bold;
+      font-size: 13px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .btn-success {
+      background-color: var(--pastel-green);
+      color: var(--text-primary);
+      border-color: var(--pastel-green-strong);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    .btn-blue {
+      background-color: var(--pastel-blue);
+      color: var(--text-primary);
+      border-color: var(--pastel-blue-strong);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      min-height: 36px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* فرم‌ها و ورودی‌ها */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 44px;
+    }
+
+    .form-control:focus {
+      border-color: var(--pastel-blue-strong);
+      outline: none;
+    }
+
+    .form-error {
+      color: var(--danger-text);
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* نوار پیشرفت */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent-primary);
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+
+    /* صحنه حیوان مجازی */
+    .pet-stage {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 240px;
+      border: 1px solid var(--border-color);
+      transition: background 0.3s ease;
+    }
+
+    .pet-avatar-box {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      animation: petIdle 3.2s ease-in-out infinite;
+    }
+
+    .pet-avatar-box.happy {
+      animation: petBounce 0.6s ease infinite;
+    }
+
+    @keyframes petIdle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-14px) scale(1.06); }
+      70% { transform: translateY(-4px) scale(0.98); }
+    }
+
+    /* نوار ناوبری پایین موبایل */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--nav-height);
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 50;
+      padding: 4px 6px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+    }
+
+    .bnav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+      min-height: 52px;
+    }
+
+    .bnav-btn.active {
+      color: var(--text-primary);
+      background-color: var(--pastel-yellow);
+      font-weight: bold;
+    }
+
+    /* چیپ‌ها و تب‌ها */
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .tab-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .tab-chip.active {
+      background-color: var(--pastel-yellow);
+      border-color: var(--pastel-yellow-strong);
+      color: var(--text-primary);
+    }
+
+    /* انتخابگر روزهای هفته */
+    .days-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-pill.selected {
+      background-color: var(--pastel-blue);
+      border-color: var(--pastel-blue-strong);
+      color: var(--text-primary);
+    }
+
+    /* سوئیچ فعال/غیرفعال */
+    .switch-btn {
+      width: 52px;
+      height: 30px;
+      min-height: 30px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      position: relative;
+      padding: 2px;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-btn.on {
+      background-color: var(--pastel-green-strong);
+      border-color: var(--pastel-green-strong);
+    }
+
+    .switch-knob {
+      display: block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on .switch-knob {
+      transform: translateX(-22px);
+    }
+
+    /* مودال و پیام‌ها */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 22, 25, 0.6);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .toast-region {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 12px 18px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-md);
+      font-weight: bold;
+      font-size: 13px;
+      pointer-events: auto;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-msg.success { background-color: var(--success-bg); color: var(--success-text); }
+    .toast-msg.error { background-color: var(--danger-bg); color: var(--danger-text); }
+    .toast-msg.warning { background-color: var(--pastel-orange); }
+
+    /* تمام‌صفحه چالش و پیام صبحگاهی و شروع اولیه */
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-primary);
+      z-index: 90;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: none;
+    }
+
+    .overlay-screen.open {
+      display: block;
+    }
+
+    .overlay-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* شبکه‌های چالش */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .challenge-tile {
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .challenge-tile.selected {
+      border-color: var(--accent-primary);
+      background-color: var(--pastel-yellow);
+    }
+
+    .challenge-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .option-btn:hover {
+      background-color: var(--pastel-yellow);
+    }
+
+    /* بنر هشدار محدودیت مرورگر */
+    .notice-banner {
+      background-color: var(--pastel-orange);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* آیتم‌های فروشگاه و کمد */
+    .item-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .item-card.equipped {
+      border: 2px solid var(--pastel-green-strong);
+      background-color: var(--pastel-green);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: bold;
+      background-color: var(--bg-tertiary);
+    }
+
+    /* نمودارهای میله‌ای ساده و خوانا */
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 150px;
+      padding-top: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 34px;
+      background-color: var(--pastel-blue-strong);
+      border-radius: 8px 8px 0 0;
+      min-height: 6px;
+      transition: height 0.3s ease;
+    }
+
+    /* حالت چاپ */
+    @media print {
+      .sidebar, .bottom-nav, .top-header, .no-print {
+        display: none !important;
+      }
+      .main-wrapper {
+        margin: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ناحیه پیام‌های زنده (Toast) -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" role="status"></div>
+
+  <!-- صفحه شروع اولیه (Onboarding) -->
+  <section id="onboardingScreen" class="overlay-screen" aria-label="راه‌اندازی اولیه Brain Up">
+    <div class="overlay-inner">
+      <div class="card card-pastel-yellow" style="text-align:center;">
+        <div id="onboardingLogo" style="display:flex;justify-content:center;margin-bottom:10px;"></div>
+        <h1 style="font-size:20px;margin-bottom:6px;">به Brain Up خوش آمدید!</h1>
+        <p style="font-size:13px;color:var(--text-secondary);">بیدار شو، فکر کن، رشد کن — آلارم هوشمند با چالش‌های ذهنی و همراه مجازی</p>
+      </div>
+
+      <form id="onboardingForm" class="card" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="obUserName">نام یا نام مستعار شما (اختیاری)</label>
+          <input type="text" id="obUserName" class="form-control" maxlength="30" placeholder="مثلاً: سارا یا آرش" />
+          <div id="obUserNameErr" class="form-error">نام واردشده معتبر نیست.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">انتخاب همراه مجازی (اجباری)</label>
+          <div id="obPetGrid" class="grid-4" style="margin-top:8px;"></div>
+          <div id="obPetErr" class="form-error">لطفاً یک حیوان انتخاب کنید.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="obPetName">نام حیوان مجازی (اجباری)</label>
+            <input type="text" id="obPetName" class="form-control" maxlength="20" value="فندق" />
+            <div id="obPetNameErr" class="form-error">نام حیوان را وارد کنید.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="obPetColor">رنگ پایه حیوان (اختیاری)</label>
+            <select id="obPetColor" class="form-control">
+              <option value="default">رنگ اصلی و طبیعی</option>
+              <option value="sunny">زرد آفتابی پاستیلی</option>
+              <option value="peach">هلویی گرم پاستیلی</option>
+              <option value="sky">آبی آسمانی پاستیلی</option>
+              <option value="mint">نعنایی ملایم پاستیلی</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card card-pastel-blue" style="padding:14px;">
+          <div style="font-weight:bold;margin-bottom:8px;">تنظیم اولین آلارم (اختیاری)</div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" for="obAlarmTime">ساعت بیدارباش</label>
+              <input type="time" id="obAlarmTime" class="form-control" />
+              <div id="obAlarmTimeErr" class="form-error">ساعت آلارم معتبر نیست.</div>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" for="obDifficulty">درجه سختی چالش</label>
+              <select id="obDifficulty" class="form-control">
+                <option value="easy">آسان (۱۰ XP و ۵ سکه)</option>
+                <option value="medium" selected>متوسط (۲۰ XP و ۱۰ سکه)</option>
+                <option value="hard">سخت (۳۰ XP و ۱۵ سکه)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">روزهای فعال هفته</label>
+            <div id="obDaysSelector" class="days-selector"></div>
+            <div id="obDaysErr" class="form-error">حداقل یک روز را انتخاب کنید.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="form-group">
+            <label class="form-label" for="obCalendar">نوع تقویم</label>
+            <select id="obCalendar" class="form-control">
+              <option value="jalali" selected>تقویم شمسی (پیش‌فرض)</option>
+              <option value="gregorian">تقویم میلادی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="obDigits">نوع نمایش اعداد</label>
+            <select id="obDigits" class="form-control">
+              <option value="fa" selected>اعداد فارسی (۱۲۳)</option>
+              <option value="en">اعداد انگلیسی (123)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button type="submit" class="btn btn-primary" style="flex:2;">شروع ماجراجویی و ورود به خانه</button>
+          <button type="button" id="obSkipBtn" class="btn" style="flex:1;">رد کردن با پیش‌فرض</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- صفحه تمام‌صفحه چالش صبحگاهی (Brain Challenge) -->
+  <section id="challengeScreen" class="overlay-screen" aria-label="چالش ذهنی بیدارباش">
+    <div class="overlay-inner">
+      <div class="card card-pastel-orange" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="badge" id="chAlarmTitleBadge">آلارم صبحگاهی</span>
+          <h2 id="chCategoryTitle" style="font-size:18px;margin-top:4px;">چالش ذهنی</h2>
+          <p id="chDifficultyLabel" style="font-size:12px;color:var(--text-secondary);">درجه سختی: متوسط</p>
+        </div>
+        <div id="chPetMini" style="width:76px;height:76px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-weight:bold;font-size:13px;" id="chStepText">مرحله ۱ از ۱</span>
+          <span class="badge" id="chTimerBadge">زمان: ۰ ثانیه</span>
+        </div>
+        <p id="chInstruction" style="font-size:15px;font-weight:bold;margin-bottom:14px;line-height:1.7;"></p>
+        <div id="chInteractiveArea"></div>
+        <div id="chFeedbackBox" style="margin-top:14px;padding:12px;border-radius:12px;display:none;font-weight:bold;"></div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button type="button" id="chSubmitBtn" class="btn btn-primary" style="flex:2;">بررسی پاسخ و خاموش کردن آلارم</button>
+          <button type="button" id="chNewQuestionBtn" class="btn" style="flex:1;">سؤال دیگر</button>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:10px;">
+        <button type="button" id="chCancelPracticeBtn" class="btn btn-sm">بازگشت (فقط در حالت تمرین)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحه پیام صبحگاهی (Morning Message) -->
+  <section id="morningMessageScreen" class="overlay-screen" aria-label="پیام صبحگاهی">
+    <div class="overlay-inner">
+      <div class="card card-pastel-green" style="text-align:center;">
+        <h2 style="font-size:19px;margin-bottom:6px;">آفرین! روزت با انرژی شروع شد</h2>
+        <div id="mmRewardsText" style="font-weight:bold;font-size:14px;">+۲۰ XP و +۱۰ سکه دریافت شد!</div>
+      </div>
+
+      <div class="card" style="text-align:center;padding:26px 20px;">
+        <span class="badge" id="mmCategoryBadge" style="background-color:var(--pastel-pink);margin-bottom:12px;">جمله انگیزشی</span>
+        <div id="mmPetDisplay" style="width:130px;height:130px;margin:0 auto 14px;" class="pet-avatar-box happy"></div>
+        <blockquote id="mmMessageText" style="font-size:16px;font-weight:bold;line-height:1.9;margin-bottom:16px;padding:14px;background:var(--bg-tertiary);border-radius:16px;"></blockquote>
+        <p id="mmPetComment" style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" id="mmNextMsgBtn" class="btn btn-blue">پیام تصادفی دیگر</button>
+          <button type="button" id="mmHomeBtn" class="btn btn-primary">ادامه و بازگشت به خانه</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ساختار اصلی برنامه -->
+  <div class="app-shell">
+    <!-- سایدبار دسکتاپ -->
+    <aside class="sidebar" aria-label="منوی اصلی دسکتاپ">
+      <div class="brand-box">
+        <div id="sidebarLogo" style="width:42px;height:42px;flex-shrink:0;"></div>
+        <div>
+          <div class="brand-title">Brain Up</div>
+          <div class="brand-sub">Wake. Think. Grow.</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="desktopNav"></nav>
+    </aside>
+
+    <!-- بخش محتوا -->
+    <div class="main-wrapper">
+      <!-- هدر -->
+      <header class="top-header">
+        <div class="header-right">
+          <button type="button" id="mobileMenuBtn" class="btn btn-sm" aria-label="باز کردن منوی صفحات" style="padding:6px 10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="headerPageTitle" class="page-heading">خانه</h1>
+            <div id="headerDateText" style="font-size:11px;color:var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <div class="header-stats">
+          <span class="pill-stat pill-streak" title="استمرار روزانه">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c.5 4.5-3 6.5-3 10a5 5 0 0 0 10 0c0-3.5-2.5-5.5-3-10-1 2-2.5 2.5-4 0z"/></svg>
+            <span id="hdrStreak">۰</span> روز
+          </span>
+          <span class="pill-stat pill-coin" title="موجودی سکه">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h5"/></svg>
+            <span id="hdrCoins">۰</span>
+          </span>
+          <button type="button" id="quickThemeBtn" class="btn btn-sm" aria-label="تغییر حالت روشن و تاریک" style="padding:6px 10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- کانتینر ۱۲ صفحه برنامه -->
+      <main class="page-container">
+
+        <!-- ۱. صفحه خانه (Home) -->
+        <section id="page-home" class="page-section active" aria-label="صفحه خانه">
+          <div class="grid-2">
+            <!-- کارت حیوان مجازی در مرکز توجه -->
+            <div class="card" style="padding:14px;">
+              <div id="homePetStage" class="pet-stage">
+                <div style="position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:3;">
+                  <span class="badge" id="homePetMoodBadge">سرحال و آماده</span>
+                </div>
+                <div style="position:absolute;top:12px;left:12px;z-index:3;">
+                  <span class="badge" style="background:var(--pastel-gold);" id="homeLevelBadge">سطح ۱</span>
+                </div>
+                <div id="homePetCanvas" class="pet-avatar-box" role="button" tabindex="0" aria-label="تعامل با حیوان مجازی"></div>
+                <div style="text-align:center;z-index:2;margin-top:8px;">
+                  <div id="homePetName" style="font-size:17px;font-weight:bold;">فندق</div>
+                  <div id="homeGreetingText" style="font-size:12px;color:var(--text-secondary);">سلام! برای شروع یک روز پرانرژی آماده‌ای؟</div>
+                </div>
+              </div>
+
+              <!-- نوار XP -->
+              <div style="margin-top:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-bottom:5px;">
+                  <span id="homeXpLabel">امتیاز تجربه (XP): ۰ / ۱۰۰</span>
+                  <span id="homeNextLevelText">۱۰۰ XP تا سطح بعد</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div id="homeXpBar" class="progress-bar-fill" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- کارت آلارم بعدی و تست فوری چالش -->
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card card-pastel-yellow" style="margin-bottom:0;">
+                <div class="card-title">
+                  <span>آلارم بعدی شما</span>
+                  <span class="badge" id="homeAlarmStatusBadge">غیرفعال</span>
+                </div>
+                <div id="homeNextAlarmTime" style="font-size:28px;font-weight:bold;margin:4px 0;">تنظیم نشده</div>
+                <div id="homeNextAlarmCountdown" style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">برای تنظیم زمان بیدارباش، یک آلارم ایجاد کنید.</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" data-nav="alarms" style="flex:1;">ایجاد / مدیریت آلارم</button>
+                  <button type="button" id="homeTestChallengeBtn" class="btn btn-blue" style="flex:1;">اجرای آزمایشی چالش بیدارباش</button>
+                </div>
+              </div>
+
+              <!-- هدف روزانه و آخرین دستاورد -->
+              <div class="grid-2" style="gap:12px;">
+                <div class="card card-pastel-green" style="margin-bottom:0;padding:14px;">
+                  <div style="font-weight:bold;font-size:13px;margin-bottom:6px;">هدف روزانه</div>
+                  <div id="homeDailyGoalText" style="font-size:18px;font-weight:bold;">۰ از ۱ چالش</div>
+                  <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;" id="homeDailyGoalSub">یک چالش صبحگاهی حل کن!</div>
+                </div>
+
+                <div class="card card-pastel-pink" style="margin-bottom:0;padding:14px;">
+                  <div style="font-weight:bold;font-size:13px;margin-bottom:6px;">آخرین دستاورد</div>
+                  <div id="homeLastAchievement" style="font-size:13px;font-weight:bold;">هنوز دستاوردی باز نشده</div>
+                  <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;" id="homeAchievementsCount">۰ از ۸ دستاورد</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- دسترسی سریع (Shortcuts) -->
+          <div class="card">
+            <div class="card-title"><span>دسترسی سریع</span></div>
+            <div class="grid-4">
+              <button type="button" class="btn card-pastel-yellow" data-nav="alarms" style="flex-direction:column;height:78px;border:none;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6m20 0l-3-3"/></svg>
+                <span>آلارم‌ها</span>
+              </button>
+              <button type="button" class="btn card-pastel-pink" data-nav="wardrobe" style="flex-direction:column;height:78px;border:none;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                <span>کمد لباس</span>
+              </button>
+              <button type="button" class="btn card-pastel-gold" data-nav="shop" style="flex-direction:column;height:78px;border:none;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span>فروشگاه</span>
+              </button>
+              <button type="button" class="btn card-pastel-blue" data-nav="progress" style="flex-direction:column;height:78px;border:none;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>آمار و پیشرفت</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- کارت پیام انگیزشی روز -->
+          <div class="card card-pastel-blue" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:220px;">
+              <div style="font-size:12px;font-weight:bold;margin-bottom:4px;">پیام کوتاه امروز از طرف <span id="homeMsgPetName">همراه شما</span>:</div>
+              <div id="homeDailyQuote" style="font-size:13px;line-height:1.7;">«هر صبح یک صفحه تازه است؛ با یک چالش کوچک ذهنت را بیدار کن!»</div>
+            </div>
+            <button type="button" id="homeRefreshQuoteBtn" class="btn btn-sm">پیام جدید</button>
+          </div>
+        </section>
+
+        <!-- ۲. صفحه آلارم‌ها (Alarms) -->
+        <section id="page-alarms" class="page-section" aria-label="مدیریت آلارم‌ها">
+          <div class="notice-banner" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>نکته شفاف درباره آلارم در مرورگر:</strong> برای پخش صدای زنگ و نمایش خودکار چالش ذهنی در زمان مقرر، صفحه برنامه باید باز یا در پس‌زمینه مرورگر فعال باشد. در صورت بسته بودن کامل مرورگر، سیستم‌عامل اجازه اجرای زنگ پس‌زمینه را نمی‌دهد.
+              <div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge" id="notifStatusBadge">وضعیت اعلان: بررسی نشده</span>
+                <button type="button" id="requestNotifBtn" class="btn btn-sm">درخواست مجوز اعلان</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>آلارم‌های من</span>
+              <button type="button" id="openAddAlarmBtn" class="btn btn-primary btn-sm">+ افزودن آلارم جدید</button>
+            </div>
+
+            <!-- جستجو و فیلتر آلارم‌ها -->
+            <div class="grid-3" style="margin-bottom:14px;">
+              <input type="search" id="alarmSearchInput" class="form-control" placeholder="جست‌وجو در عنوان آلارم..." aria-label="جست‌وجو در آلارم‌ها" />
+              <select id="alarmStatusFilter" class="form-control" aria-label="فیلتر وضعیت آلارم">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="active">فقط فعال‌ها</option>
+                <option value="inactive">فقط غیرفعال‌ها</option>
+              </select>
+              <select id="alarmDiffFilter" class="form-control" aria-label="فیلتر سختی آلارم">
+                <option value="all">همه درجه‌های سختی</option>
+                <option value="easy">آسان</option>
+                <option value="medium">متوسط</option>
+                <option value="hard">سخت</option>
+              </select>
+            </div>
+
+            <div id="alarmsListContainer"></div>
+          </div>
+        </section>
+
+        <!-- ۳. صفحه حیوان من (My Pet) -->
+        <section id="page-mypet" class="page-section" aria-label="حیوان من">
+          <div class="grid-2">
+            <div class="card">
+              <div id="myPetStage" class="pet-stage">
+                <div id="myPetAvatar" class="pet-avatar-box" role="button" tabindex="0" aria-label="نوازش حیوان مجازی"></div>
+                <div id="myPetReactionBubble" class="badge" style="margin-top:10px;background:var(--bg-secondary);padding:6px 14px;">روی من کلیک کن تا واکنش نشان دهم!</div>
+              </div>
+
+              <!-- تغییر حالت احساسی برای مشاهده -->
+              <div style="margin-top:14px;">
+                <div style="font-size:12px;font-weight:bold;margin-bottom:6px;">مشاهده حالت‌های چهره حیوان:</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm pet-mood-btn" data-mood="happy">شادی</button>
+                  <button type="button" class="btn btn-sm pet-mood-btn" data-mood="awake">بیداری</button>
+                  <button type="button" class="btn btn-sm pet-mood-btn" data-mood="focus">تمرکز</button>
+                  <button type="button" class="btn btn-sm pet-mood-btn" data-mood="sleep">خواب</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>مشخصات و شخصی‌سازی</span></div>
+              <div class="form-group">
+                <label class="form-label" for="editPetNameInput">نام حیوان</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="editPetNameInput" class="form-control" maxlength="20" />
+                  <button type="button" id="savePetNameBtn" class="btn btn-primary">ذخیره نام</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="editPetColorSelect">تغییر رنگ پایه</label>
+                <select id="editPetColorSelect" class="form-control">
+                  <option value="default">رنگ اصلی و طبیعی</option>
+                  <option value="sunny">زرد آفتابی پاستیلی</option>
+                  <option value="peach">هلویی گرم پاستیلی</option>
+                  <option value="sky">آبی آسمانی پاستیلی</option>
+                  <option value="mint">نعنایی ملایم پاستیلی</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">تغییر گونه حیوان مجازی</label>
+                <div id="myPetSpeciesGrid" class="grid-4" style="gap:8px;"></div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:14px;">
+                <button type="button" class="btn btn-blue" data-nav="wardrobe" style="flex:1;">رفتن به کمد لباس</button>
+                <button type="button" class="btn btn-success" data-nav="room" style="flex:1;">رفتن به اتاق حیوان</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- دستاوردها -->
+          <div class="card">
+            <div class="card-title"><span>دستاوردها و نشان‌های افتخار</span></div>
+            <div id="achievementsGrid" class="grid-3"></div>
+          </div>
+        </section>
+
+        <!-- ۴. صفحه کمد لباس (Wardrobe) -->
+        <section id="page-wardrobe" class="page-section" aria-label="کمد لباس">
+          <div class="grid-2">
+            <div class="card" style="text-align:center;">
+              <div class="card-title"><span>پیش‌نمایش زنده ظاهر</span></div>
+              <div id="wardrobePetStage" class="pet-stage" style="min-height:220px;">
+                <div id="wardrobePetAvatar" class="pet-avatar-box"></div>
+              </div>
+              <div id="equippedItemsSummary" style="font-size:12px;color:var(--text-secondary);margin:12px 0;"></div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" id="saveWardrobeBtn" class="btn btn-primary">ذخیره ظاهر فعلی</button>
+                <button type="button" id="resetWardrobeOutfitBtn" class="btn">برداشتن همه آیتم‌ها</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>آیتم‌های کمد لباس</span>
+                <button type="button" class="btn btn-sm btn-blue" data-nav="shop">خرید آیتم جدید</button>
+              </div>
+              <div class="tabs-row" id="wardrobeCategoryTabs">
+                <button type="button" class="tab-chip active" data-wcat="all">همه</button>
+                <button type="button" class="tab-chip" data-wcat="hat">کلاه</button>
+                <button type="button" class="tab-chip" data-wcat="glasses">عینک</button>
+                <button type="button" class="tab-chip" data-wcat="clothes">لباس</button>
+                <button type="button" class="tab-chip" data-wcat="accessory">اکسسوری</button>
+              </div>
+              <div id="wardrobeItemsGrid" class="grid-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ۵. صفحه فروشگاه (Shop) -->
+        <section id="page-shop" class="page-section" aria-label="فروشگاه مجازی">
+          <div class="card card-pastel-gold" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="font-size:16px;">فروشگاه شخصی‌سازی و دکور</h2>
+              <p style="font-size:12px;color:var(--text-secondary);">با حل چالش‌های صبحگاهی سکه جمع کنید و آیتم‌های جدید بخرید.</p>
+            </div>
+            <div style="font-size:18px;font-weight:bold;">موجودی: <span id="shopCoinsDisplay">۰</span> سکه</div>
+          </div>
+
+          <div class="card">
+            <div class="tabs-row" id="shopCategoryTabs">
+              <button type="button" class="tab-chip active" data-scat="all">همه آیتم‌ها</button>
+              <button type="button" class="tab-chip" data-scat="hat">کلاه</button>
+              <button type="button" class="tab-chip" data-scat="glasses">عینک</button>
+              <button type="button" class="tab-chip" data-scat="clothes">لباس</button>
+              <button type="button" class="tab-chip" data-scat="accessory">اکسسوری</button>
+              <button type="button" class="tab-chip" data-scat="room">دکور و مبلمان</button>
+              <button type="button" class="tab-chip" data-scat="seasonal">فصلی</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              <input type="search" id="shopSearchInput" class="form-control" placeholder="جست‌وجو نام آیتم..." aria-label="جست‌وجو در فروشگاه" />
+              <select id="shopStatusFilter" class="form-control" aria-label="فیلتر وضعیت مالکیت">
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="available">قابل خرید (قفل)</option>
+                <option value="owned">خریداری‌شده</option>
+              </select>
+              <select id="shopSortSelect" class="form-control" aria-label="مرتب‌سازی قیمت">
+                <option value="default">مرتب‌سازی پیش‌فرض</option>
+                <option value="price_asc">قیمت: از کم به زیاد</option>
+                <option value="price_desc">قیمت: از زیاد به کم</option>
+              </select>
+            </div>
+
+            <div id="shopItemsGrid" class="grid-3"></div>
+          </div>
+        </section>
+
+        <!-- ۶. صفحه اتاق حیوان (Pet Room) -->
+        <section id="page-room" class="page-section" aria-label="اتاق حیوان">
+          <div class="card">
+            <div class="card-title">
+              <span>اتاق اختصاصی حیوان شما</span>
+              <button type="button" class="btn btn-sm btn-blue" data-nav="shop">فروشگاه دکور</button>
+            </div>
+            <!-- نمایش گرافیکی اتاق با SVG پویا -->
+            <div id="roomPreviewStage" style="width:100%;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-color);margin-bottom:16px;"></div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label" for="roomWallSelect">کاغذ دیواری و تم اتاق</label>
+                <select id="roomWallSelect" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomFurnitureSelect">تخت و مبلمان</label>
+                <select id="roomFurnitureSelect" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomDecorSelect">گیاه، چراغ و دکور</label>
+                <select id="roomDecorSelect" class="form-control"></select>
+              </div>
+            </div>
+            <button type="button" id="saveRoomBtn" class="btn btn-primary">ذخیره چیدمان اتاق</button>
+          </div>
+        </section>
+
+        <!-- ۷. صفحه مجموعه‌های فصلی (Seasonal Collections) -->
+        <section id="page-seasonal" class="page-section" aria-label="مجموعه‌های فصلی">
+          <div class="card card-pastel-pink">
+            <h2 style="font-size:16px;margin-bottom:4px;">مجموعه‌های چهار فصل Brain Up</h2>
+            <p style="font-size:12px;color:var(--text-secondary);">آیتم‌های ویژه هر فصل را از فروشگاه تهیه کنید و کلکسیون خود را تکمیل نمایید.</p>
+          </div>
+          <div id="seasonalContainer" class="grid-2"></div>
+        </section>
+
+        <!-- ۸. صفحه آمار و پیشرفت (Progress) -->
+        <section id="page-progress" class="page-section" aria-label="آمار و پیشرفت">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="card card-pastel-green" style="margin-bottom:0;padding:14px;text-align:center;">
+              <div style="font-size:12px;">چالش‌های موفق</div>
+              <div id="statSolvedCount" style="font-size:22px;font-weight:bold;margin-top:4px;">۰</div>
+            </div>
+            <div class="card card-pastel-blue" style="margin-bottom:0;padding:14px;text-align:center;">
+              <div style="font-size:12px;">درصد پاسخ صحیح</div>
+              <div id="statAccuracy" style="font-size:22px;font-weight:bold;margin-top:4px;">۰٪</div>
+            </div>
+            <div class="card card-pastel-yellow" style="margin-bottom:0;padding:14px;text-align:center;">
+              <div style="font-size:12px;">میانگین زمان حل</div>
+              <div id="statAvgTime" style="font-size:22px;font-weight:bold;margin-top:4px;">۰ ثانیه</div>
+            </div>
+            <div class="card card-pastel-orange" style="margin-bottom:0;padding:14px;text-align:center;">
+              <div style="font-size:12px;">بیشترین استمرار</div>
+              <div id="statBestStreak" style="font-size:22px;font-weight:bold;margin-top:4px;">۰ روز</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- نمودار عملکرد هفتگی -->
+            <div class="card">
+              <div class="card-title"><span>نمودار فعالیت ۷ روز اخیر</span></div>
+              <div id="weeklyChartBars" class="chart-bars"></div>
+            </div>
+
+            <!-- عملکرد دسته‌های پنج‌گانه -->
+            <div class="card">
+              <div class="card-title"><span>عملکرد در دسته‌های ذهنی</span></div>
+              <div id="categoryStatsList"></div>
+            </div>
+          </div>
+
+          <!-- تاریخچه چالش‌ها و گزارش‌گیری -->
+          <div class="card">
+            <div class="card-title">
+              <span>تاریخچه چالش‌های صبحگاهی</span>
+              <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="exportCsvBtn" class="btn btn-sm btn-success">خروجی CSV (Excel)</button>
+                <button type="button" id="printReportBtn" class="btn btn-sm btn-blue">چاپ / PDF</button>
+              </div>
+            </div>
+
+            <div class="grid-3 no-print" style="margin-bottom:12px;">
+              <input type="search" id="historySearchInput" class="form-control" placeholder="جست‌وجو در دسته یا تاریخ..." aria-label="جست‌وجو در تاریخچه" />
+              <select id="historyCatFilter" class="form-control" aria-label="فیلتر دسته چالش">
+                <option value="all">همه دسته‌ها</option>
+                <option value="memory">حافظه</option>
+                <option value="logic">منطق</option>
+                <option value="math">ریاضی</option>
+                <option value="focus">تمرکز</option>
+                <option value="puzzle">پازل</option>
+              </select>
+              <select id="historySortSelect" class="form-control" aria-label="مرتب‌سازی تاریخچه">
+                <option value="newest">جدیدترین</option>
+                <option value="oldest">قدیمی‌ترین</option>
+                <option value="xp_desc">بیشترین XP</option>
+                <option value="time_asc">سریع‌ترین زمان حل</option>
+              </select>
+            </div>
+
+            <div id="historyListContainer"></div>
+          </div>
+        </section>
+
+        <!-- ۹. صفحه تنظیمات (Settings) -->
+        <section id="page-settings" class="page-section" aria-label="تنظیمات برنامه">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title"><span>تنظیمات ظاهری و منطقه</span></div>
+              <div class="form-group">
+                <label class="form-label" for="setThemeSelect">تم رنگی برنامه</label>
+                <select id="setThemeSelect" class="form-control">
+                  <option value="system">هماهنگ با سیستم‌عامل</option>
+                  <option value="light">حالت روشن (کرم پاستیلی)</option>
+                  <option value="dark">حالت تاریک (زغالی ملایم)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setCalendarSelect">نوع تقویم</label>
+                <select id="setCalendarSelect" class="form-control">
+                  <option value="jalali">شمسی</option>
+                  <option value="gregorian">میلادی</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setDigitsSelect">نمایش اعداد</label>
+                <select id="setDigitsSelect" class="form-control">
+                  <option value="fa">اعداد فارسی</option>
+                  <option value="en">اعداد انگلیسی</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setDefaultDiffSelect">درجه سختی پیش‌فرض چالش‌ها</label>
+                <select id="setDefaultDiffSelect" class="form-control">
+                  <option value="easy">آسان</option>
+                  <option value="medium">متوسط</option>
+                  <option value="hard">سخت</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setSoundSelect">صدای آلارم (تولید صوتی آفلاین)</label>
+                <div style="display:flex;gap:8px;">
+                  <select id="setSoundSelect" class="form-control">
+                    <option value="chime">ملودی ملایم صبحگاهی</option>
+                    <option value="bell">زنگ کلاسیک بیدارباش</option>
+                    <option value="digital">بوق هوشمند پرانرژی</option>
+                  </select>
+                  <button type="button" id="testSoundBtn" class="btn">تست صدا</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>پشتیبان‌گیری و مدیریت داده‌ها</span></div>
+              <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">تمامی اطلاعات شما به‌صورت آفلاین در مرورگر (LocalStorage و IndexedDB) ذخیره می‌شوند. می‌توانید نسخه پشتیبان JSON دریافت کنید یا داده‌ها را بازیابی نمایید.</p>
+
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button type="button" id="exportJsonBtn" class="btn btn-blue btn-block">دانلود فایل پشتیبان (JSON)</button>
+
+                <label class="btn btn-block" style="cursor:pointer;">
+                  <span>بازیابی اطلاعات از فایل JSON</span>
+                  <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+                </label>
+
+                <button type="button" id="loadDemoDataBtn" class="btn btn-success btn-block">بارگذاری داده‌های نمونه آزمایشی (با تأیید)</button>
+
+                <button type="button" id="resetAppBtn" class="btn btn-danger btn-block">بازنشانی کامل برنامه و پاک‌سازی داده‌ها</button>
+              </div>
+
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-color);font-size:12px;color:var(--text-secondary);">
+                <strong>راهنمای سریع:</strong> برای تجربه کامل، یک آلارم برای ۱ دقیقه آینده تنظیم کنید یا از دکمه «اجرای آزمایشی چالش بیدارباش» در صفحه خانه استفاده نمایید.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- نوار ناوبری پایین موبایل -->
+  <nav class="bottom-nav" aria-label="ناوبری سریع موبایل">
+    <button type="button" class="bnav-btn active" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="alarms">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6m20 0l-3-3"/></svg>
+      <span>آلارم‌ها</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="mypet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 15c1.5 1.5 4.5 1.5 6 0"/></svg>
+      <span>حیوان من</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="shop">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>فروشگاه</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="progress">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>آمار</span>
+    </button>
+  </nav>
+
+  <!-- مودال افزودن / ویرایش آلارم -->
+  <div id="alarmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+    <div class="modal-box">
+      <div class="card-title">
+        <span id="alarmModalTitle">افزودن آلارم جدید</span>
+        <button type="button" id="closeAlarmModalBtn" class="btn btn-sm" aria-label="بستن پنجره">✕</button>
+      </div>
+      <form id="alarmForm" novalidate>
+        <input type="hidden" id="alarmEditId" />
+        <div class="form-group">
+          <label class="form-label" for="alarmTimeInput">ساعت بیدارباش</label>
+          <input type="time" id="alarmTimeInput" class="form-control" required style="font-size:18px;font-weight:bold;text-align:center;" />
+          <div id="alarmTimeErr" class="form-error">ساعت آلارم معتبر نیست.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="alarmTitleInput">عنوان آلارم</label>
+          <input type="text" id="alarmTitleInput" class="form-control" maxlength="30" placeholder="مثلاً: بیدار شدن برای دانشگاه" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">روزهای فعال هفته</label>
+          <div id="alarmDaysSelector" class="days-selector"></div>
+          <div id="alarmDaysErr" class="form-error">حداقل یک روز را انتخاب کنید.</div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="alarmDiffSelect">درجه سختی چالش</label>
+            <select id="alarmDiffSelect" class="form-control">
+              <option value="easy">آسان (۱۰ XP)</option>
+              <option value="medium" selected>متوسط (۲۰ XP)</option>
+              <option value="hard">سخت (۳۰ XP)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="alarmCatSelect">دسته چالش</label>
+            <select id="alarmCatSelect" class="form-control">
+              <option value="random" selected>تصادفی از ۵ دسته</option>
+              <option value="memory">حافظه</option>
+              <option value="logic">منطق</option>
+              <option value="math">ریاضی</option>
+              <option value="focus">تمرکز</option>
+              <option value="puzzle">پازل</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button type="submit" class="btn btn-primary" style="flex:2;">ذخیره آلارم</button>
+          <button type="button" id="cancelAlarmBtn" class="btn" style="flex:1;">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال منوی کامل موبایل -->
+  <div id="mobileDrawerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="منوی صفحات">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>تمام بخش‌های Brain Up</span>
+        <button type="button" id="closeDrawerBtn" class="btn btn-sm" aria-label="بستن منو">✕</button>
+      </div>
+      <div id="drawerNavList" class="nav-list"></div>
+    </div>
+  </div>
+
+  <!-- مودال تأیید عمومی (جایگزین confirm) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box" style="max-width:400px;">
+      <h3 id="confirmTitle" style="font-size:16px;margin-bottom:8px;">تأیید عملیات</h3>
+      <p id="confirmMessage" style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;line-height:1.7;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" id="confirmCancelBtn" class="btn">انصراف</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">تأیید و اجرا</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      /* =====================================================================
+         ۱. داده‌های پایه، کاتالوگ حیوانات، آیتم‌ها و بانک پیام‌های صبحگاهی
+         ===================================================================== */
+      var STORAGE_KEYS = {
+        SETTINGS: 'brainup_v1_settings',
+        PROFILE: 'brainup_v1_profile',
+        ALARMS: 'brainup_v1_alarms',
+        HISTORY: 'brainup_v1_history',
+        RECENT_MSGS: 'brainup_v1_recent_msgs'
+      };
+
+      var DAYS_LIST = [
+        { id: 6, short: 'ش', full: 'شنبه' },
+        { id: 0, short: 'ی', full: 'یکشنبه' },
+        { id: 1, short: 'د', full: 'دوشنبه' },
+        { id: 2, short: 'س', full: 'سه‌شنبه' },
+        { id: 3, short: 'چ', full: 'چهارشنبه' },
+        { id: 4, short: 'پ', full: 'پنج‌شنبه' },
+        { id: 5, short: 'ج', full: 'جمعه' }
+      ];
+
+      var PET_SPECIES = [
+        { id: 'cat', name: 'گربه ملوس', body: '#FFD1B8', ear: '#F5A378', belly: '#FFFDF8' },
+        { id: 'penguin', name: 'پنگوئن دانا', body: '#4A5568', ear: '#2D3748', belly: '#FFFDF8' },
+        { id: 'fox', name: 'روباه باهوش', body: '#F6AD55', ear: '#DD6B20', belly: '#FFFDF8' },
+        { id: 'bear', name: 'خرس مهربان', body: '#C69C72', ear: '#8C6239', belly: '#F3E5B8' },
+        { id: 'rabbit', name: 'خرگوش چابک', body: '#F8D5E5', ear: '#E69CBE', belly: '#FFFFFF' },
+        { id: 'panda', name: 'پاندا آرام', body: '#F7FAFC', ear: '#2D3748', belly: '#EDF2F7' },
+        { id: 'squirrel', name: 'سنجاب پرانرژی', body: '#DD8452', ear: '#A0522D', belly: '#FFF2B8' },
+        { id: 'hamster', name: 'همستر بازیگوش', body: '#F3D299', ear: '#D69E2E', belly: '#FFFDF8' }
+      ];
+
+      var COLOR_PALETTES = {
+        default: null,
+        sunny: { body: '#F6E05E', ear: '#D69E2E', belly: '#FFFDF8' },
+        peach: { body: '#FBD38D', ear: '#DD6B20', belly: '#FFFDF8' },
+        sky: { body: '#90CDF4', ear: '#3182CE', belly: '#F7FAFC' },
+        mint: { body: '#9AE6B4', ear: '#2F855A', belly: '#F7FAFC' }
+      };
+
+      var SHOP_CATALOG = [
+        { id: 'hat_crown', name: 'تاج طلایی قهرمان', category: 'hat', price: 35, season: 'none', desc: 'تاج درخشان برای سحرخیزهای واقعی' },
+        { id: 'hat_cap', name: 'کلاه نقاب‌دار اسپرت', category: 'hat', price: 20, season: 'summer', desc: 'کلاه تابستانی خنک و پرانرژی' },
+        { id: 'hat_beanie', name: 'کلاه بافتنی زمستانی', category: 'hat', price: 25, season: 'winter', desc: 'گرم و نرم برای صبح‌های سرد' },
+        { id: 'hat_flower', name: 'تاج گل بهاری', category: 'hat', price: 25, season: 'spring', desc: 'شکوفه‌های تازه بهاری' },
+        { id: 'gls_round', name: 'عینک گرد مطالعه', category: 'glasses', price: 20, season: 'none', desc: 'ظاهر متفکر و باهوش' },
+        { id: 'gls_sun', name: 'عینک آفتابی تابستانی', category: 'glasses', price: 30, season: 'summer', desc: 'آماده برای روزهای آفتابی' },
+        { id: 'gls_star', name: 'عینک ستاره‌ای ویژه', category: 'glasses', price: 45, season: 'none', desc: 'آیتم ویژه برای حل‌کنندگان حرفه‌ای' },
+        { id: 'clt_scarf', name: 'شال‌گردن پاییزی', category: 'clothes', price: 25, season: 'autumn', desc: 'رنگ‌های گرم برگ‌های پاییزی' },
+        { id: 'clt_bowtie', name: 'پاپیون رسمی پاستیلی', category: 'clothes', price: 15, season: 'none', desc: 'شیک و مرتب برای شروع روز' },
+        { id: 'clt_hoodie', name: 'هودی راحت صبحگاهی', category: 'clothes', price: 35, season: 'winter', desc: 'بسیار راحت و دوست‌داشتنی' },
+        { id: 'acc_medal', name: 'مدال تمرکز ذهن', category: 'accessory', price: 30, season: 'none', desc: 'نشان افتخار تمرکز بالا' },
+        { id: 'acc_leaf', name: 'برگ طلایی پاییز', category: 'accessory', price: 20, season: 'autumn', desc: 'یادگاری فصل پاییز' },
+        { id: 'room_wall_spring', name: 'کاغذ دیواری شکوفه بهار', category: 'room', roomSlot: 'wall', price: 30, season: 'spring', desc: 'دیوارهای روشن با طرح بهاری' },
+        { id: 'room_wall_night', name: 'کاغذ دیواری آسمان شب', category: 'room', roomSlot: 'wall', price: 35, season: 'winter', desc: 'آرامش ستاره‌ها در اتاق' },
+        { id: 'room_bed_cloud', name: 'تخت ابری نرم', category: 'room', roomSlot: 'furniture', price: 40, season: 'none', desc: 'تخت خواب پاستیلی بسیار راحت' },
+        { id: 'room_decor_plant', name: 'گلدان گیاه سبز', category: 'room', roomSlot: 'decor', price: 20, season: 'spring', desc: 'طراوت طبیعت در اتاق' },
+        { id: 'room_decor_lamp', name: 'آباژور خورشیدی گرم', category: 'room', roomSlot: 'decor', price: 25, season: 'autumn', desc: 'نورپردازی ملایم و دلنشین' }
+      ];
+
+      var ACHIEVEMENTS_LIST = [
+        { id: 'first_wake', title: 'اولین بیدارباش هوشمند', desc: 'حل اولین چالش صبحگاهی', check: function(st) { return st.solvedCount >= 1; } },
+        { id: 'streak_3', title: 'استمرار سه‌روزه', desc: '۳ روز متوالی بیدار شدن موفق', check: function(st) { return st.bestStreak >= 3; } },
+        { id: 'streak_7', title: 'قهرمان یک هفته', desc: '۷ روز استمرار بدون وقفه', check: function(st) { return st.bestStreak >= 7; } },
+        { id: 'level_3', title: 'ذهن پویا', desc: 'رسیدن به سطح ۳', check: function(st) { return st.level >= 3; } },
+        { id: 'rich_100', title: 'پس‌انداز هوشمند', desc: 'کسب مجموع ۱۰۰ سکه', check: function(st) { return st.totalCoinsEarned >= 100; } },
+        { id: 'shopper_1', title: 'اولین خرید', desc: 'خرید یک آیتم از فروشگاه', check: function(st, prof) { return prof.ownedItems.length >= 2; } },
+        { id: 'all_cats', title: 'همه‌فن‌حریف ذهنی', desc: 'حل چالش در هر ۵ دسته مختلف', check: function(st) { return Object.keys(st.byCat).filter(function(k) { return st.byCat[k].solved > 0; }).length >= 5; } },
+        { id: 'fast_solver', title: 'واکنش برق‌آسا', desc: 'حل یک چالش در کمتر از ۸ ثانیه', check: function(st) { return st.fastestTime > 0 && st.fastestTime <= 8; } }
+      ];
+
+      /* بانک پیام‌های صبحگاهی متنوع (۵ دسته مجزا) */
+      var MORNING_MESSAGES = [
+        { id: 'm1', cat: 'جمله انگیزشی', text: 'موفقیت‌های بزرگ از همین تصمیم‌های کوچک صبحگاهی شروع می‌شوند. امروز مال توست!' },
+        { id: 'm2', cat: 'جمله انگیزشی', text: 'تو همین الان از نسخه‌ی خواب‌آلود خودت جلو زدی! با همین انرژی ادامه بده.' },
+        { id: 'm3', cat: 'جمله انگیزشی', text: 'هر روز صبح دو انتخاب داری: ادامه خواب یا ساختن رویاهایت. آفرین که بیدار شدی!' },
+        { id: 'm4', cat: 'جمله انگیزشی', text: 'نظم صبحگاهی یعنی کنترل فرمان زندگی در دستان خودت است.' },
+        { id: 'm5', cat: 'جمله انگیزشی', text: 'یک شروع متمرکز، کل روز را به مسیر درست هدایت می‌کند.' },
+        { id: 'm6', cat: 'جمله انگیزشی', text: 'قدم‌های کوچک اما پیوسته، کوه‌ها را جابه‌جا می‌کنند.' },
+        { id: 'm7', cat: 'جمله زیبا و الهام‌بخش', text: 'صبح یعنی طبیعت دوباره به تو لبخند زده و فرصتی تازه هدیه داده است.' },
+        { id: 'm8', cat: 'جمله زیبا و الهام‌بخش', text: 'مثل خورشید باش؛ بی‌صدا طلوع کن و تمام دنیای اطرافت را روشن ساز.' },
+        { id: 'm9', cat: 'جمله زیبا و الهام‌بخش', text: 'زیبایی امروز در نگاه تازه و ذهن بیدار تو نهفته است.' },
+        { id: 'm10', cat: 'جمله زیبا و الهام‌بخش', text: 'نفس عمیق بکش؛ هوای صبح بوی امید و آغازهای دوباره می‌دهد.' },
+        { id: 'm11', cat: 'جمله زیبا و الهام‌بخش', text: 'آرامش صبح، بهترین سوخت برای ذهنی خلاق و قلبی مهربان است.' },
+        { id: 'm12', cat: 'جوک بامزه', text: 'مغز من صبح‌ها تا قبل از حل اولین معما روی حالت پرواز است! خوشحالم که آن را روشن کردی.' },
+        { id: 'm13', cat: 'جوک بامزه', text: 'تختخواب قوی‌ترین جاذبه زمین را دارد، اما تو امروز قوانین فیزیک را شکست دادی!' },
+        { id: 'm14', cat: 'جوک بامزه', text: 'دکمه چرت زدن (Snooze) فقط یک تله‌ی شیرین است؛ تو با هوشیاری از آن عبور کردی!' },
+        { id: 'm15', cat: 'جوک بامزه', text: 'اگر بیدار شدن ورزش المپیک بود، الان مدال طلای صبحگاهی گردنت بود!' },
+        { id: 'm16', cat: 'جوک بامزه', text: 'قهوه و چای هم از سرعت حل معمای صبحگاهی تو تعجب کردند!' },
+        { id: 'm17', cat: 'پیام دوستانه حیوان', text: 'صبح بخیر دوست من! من کلی انرژی گرفتم که با هم بیدار شدیم.' },
+        { id: 'm18', cat: 'پیام دوستانه حیوان', text: 'وای! چقدر سریع معما را حل کردی، من هنوز داشتم خمیازه می‌کشیدم!' },
+        { id: 'm19', cat: 'پیام دوستانه حیوان', text: 'امروز قرار است کنار هم کلی کارهای باحال انجام بدهیم و سکه جمع کنیم!' },
+        { id: 'm20', cat: 'پیام دوستانه حیوان', text: 'یادته آب بخوری؟ یک لیوان آب خنک الان حسابی سرحالت می‌کند!' },
+        { id: 'm21', cat: 'پیام دوستانه حیوان', text: 'تو بهترین همراه دنیایی! مرسی که به موقع بیدار شدی.' },
+        { id: 'm22', cat: 'پیام خلاقانه', text: 'ماموریت امروز: یک لبخند به آینه بزن و یک کار کوچک که به تعویق افتاده را انجام بده.' },
+        { id: 'm23', cat: 'پیام خلاقانه', text: 'مغزت الان مثل یک موتور تازه گرم‌شده آماده ایده‌پردازی است؛ اولین ایده امروزت چیست؟' },
+        { id: 'm24', cat: 'پیام خلاقانه', text: 'امروز را طوری زندگی کن که شب هنگام، از خودت تشکر کنی.' },
+        { id: 'm25', cat: 'پیام خلاقانه', text: 'سه نفس عمیق، یک کشش بدنی کوتاه و یک لبخند: فرمول طلایی شروع روز!' }
+      ];
+
+      /* =====================================================================
+         ۲. مدیریت ذخیره‌سازی ترکیبی (LocalStorage + IndexedDB)
+         ===================================================================== */
+      var DB_NAME = 'BrainUpDB_v1';
+      var DB_STORE = 'appdata';
+      var idbInstance = null;
+
+      function openIndexedDB() {
+        return new Promise(function(resolve) {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            var req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function(e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains(DB_STORE)) {
+                db.createObjectStore(DB_STORE);
+              }
+            };
+            req.onsuccess = function(e) {
+              idbInstance = e.target.result;
+              resolve(idbInstance);
+            };
+            req.onerror = function() {
+              resolve(null);
+            };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function saveToIDB(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+        if (!idbInstance) return;
+        try {
+          var tx = idbInstance.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(val, key);
+        } catch (e) {}
+      }
+
+      function loadFromIDB(key, fallback) {
+        return new Promise(function(resolve) {
+          var lsVal = null;
+          try {
+            var raw = localStorage.getItem(key);
+            if (raw) lsVal = JSON.parse(raw);
+          } catch (e) {}
+
+          if (!idbInstance) {
+            resolve(lsVal !== null ? lsVal : fallback);
+            return;
+          }
+          try {
+            var tx = idbInstance.transaction(DB_STORE, 'readonly');
+            var req = tx.objectStore(DB_STORE).get(key);
+            req.onsuccess = function() {
+              if (req.result !== undefined) {
+                resolve(req.result);
+              } else {
+                resolve(lsVal !== null ? lsVal : fallback);
+              }
+            };
+            req.onerror = function() {
+              resolve(lsVal !== null ? lsVal : fallback);
+            };
+          } catch (e) {
+            resolve(lsVal !== null ? lsVal : fallback);
+          }
+        });
+      }
+
+      /* =====================================================================
+         ۳. وضعیت سراسری برنامه (State)
+         ===================================================================== */
+      var DEFAULT_SETTINGS = {
+        theme: 'system',
+        calendar: 'jalali',
+        digits: 'fa',
+        defaultDifficulty: 'medium',
+        alarmSound: 'chime'
+      };
+
+      var DEFAULT_PROFILE = {
+        onboarded: false,
+        userName: '',
+        petSpecies: 'cat',
+        petName: 'فندق',
+        petColor: 'default',
+        xp: 0,
+        coins: 30,
+        totalCoinsEarned: 30,
+        ownedItems: ['clt_bowtie'],
+        equipped: {
+          hat: null,
+          glasses: null,
+          clothes: 'clt_bowtie',
+          accessory: null
+        },
+        room: {
+          wall: 'default',
+          furniture: 'default',
+          decor: 'default'
+        }
+      };
+
+      var state = {
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
+        alarms: [],
+        history: [],
+        recentMsgIds: [],
+        currentPage: 'home',
+        petMood: 'happy',
+        activeChallenge: null,
+        lastTriggeredMinute: ''
+      };
+
+      /* =====================================================================
+         ۴. توابع کمکی تاریخ، اعداد فارسی، صدا و اعلان‌ها
+         ===================================================================== */
+      function formatNum(num) {
+        var str = String(num);
+        if (state.settings.digits === 'en') return str;
+        var faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return str.replace(/\d/g, function(d) { return faDigits[Number(d)]; });
+      }
+
+      function normalizePersian(str) {
+        return String(str || '')
+          .trim()
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\s+/g, ' ')
+          .toLowerCase();
+      }
+
+      /* تبدیل تاریخ میلادی به شمسی دقیق */
+      function toJalali(gy, gm, gd) {
+        var g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        var gy2 = (gm > 2) ? (gy + 1) : gy;
+        var days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+        var jy = -1595 + (33 * Math.floor(days / 12053));
+        days %= 12053;
+        jy += 4 * Math.floor(days / 1461);
+        days %= 1461;
+        if (days > 365) {
+          jy += Math.floor((days - 1) / 365);
+          days = (days - 1) % 365;
+        }
+        var jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+        var jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+        return { jy: jy, jm: jm, jd: jd };
+      }
+
+      function formatDateDisplay(isoDateStr) {
+        var d = isoDateStr ? new Date(isoDateStr) : new Date();
+        if (isNaN(d.getTime())) d = new Date();
+        var weekDays = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+        var wName = weekDays[d.getDay()];
+
+        if (state.settings.calendar === 'gregorian') {
+          var gMonths = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+          return formatNum(wName + '، ' + d.getDate() + ' ' + gMonths[d.getMonth()] + ' ' + d.getFullYear());
+        } else {
+          var j = toJalali(d.getFullYear(), d.getMonth() + 1, d.getDate());
+          var jMonths = ['', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+          return formatNum(wName + '، ' + j.jd + ' ' + jMonths[j.jm] + ' ' + j.jy);
+        }
+      }
+
+      function getTodayKey(dateObj) {
+        var d = dateObj || new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function showToast(msg, type) {
+        var region = document.getElementById('toastRegion');
+        var el = document.createElement('div');
+        el.className = 'toast-msg ' + (type || '');
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(function() {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3200);
+      }
+
+      /* مودال تأیید سفارشی (بدون استفاده از window.confirm) */
+      function askConfirm(title, message) {
+        return new Promise(function(resolve) {
+          var modal = document.getElementById('confirmModal');
+          document.getElementById('confirmTitle').textContent = title;
+          document.getElementById('confirmMessage').textContent = message;
+          modal.classList.add('open');
+
+          var okBtn = document.getElementById('confirmOkBtn');
+          var cancelBtn = document.getElementById('confirmCancelBtn');
+
+          function cleanup(res) {
+            modal.classList.remove('open');
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            resolve(res);
+          }
+          function onOk() { cleanup(true); }
+          function onCancel() { cleanup(false); }
+
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+        });
+      }
+
+      /* تولید صدای آلارم آفلاین با Web Audio API */
+      var alarmAudioTimer = null;
+      function playToneOnce(type) {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === 'bell') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(660, ctx.currentTime);
+            osc.frequency.setValueAtTime(880, ctx.currentTime + 0.18);
+          } else if (type === 'digital') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(780, ctx.currentTime);
+            osc.frequency.setValueAtTime(1040, ctx.currentTime + 0.15);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+            osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.16);
+            osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.32);
+          }
+
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.62);
+        } catch (e) {}
+      }
+
+      function startAlarmSoundLoop() {
+        stopAlarmSoundLoop();
+        playToneOnce(state.settings.alarmSound);
+        alarmAudioTimer = setInterval(function() {
+          playToneOnce(state.settings.alarmSound);
+        }, 1600);
+      }
+
+      function stopAlarmSoundLoop() {
+        if (alarmAudioTimer) {
+          clearInterval(alarmAudioTimer);
+          alarmAudioTimer = null;
+        }
+      }
+
+      /* =====================================================================
+         ۵. رندر گرافیکی اختصاصی (SVG) لوگو، حیوانات، لباس‌ها و اتاق
+         ===================================================================== */
+      function renderAppLogoSVG(size) {
+        var s = size || 44;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 80 80" aria-hidden="true">' +
+          '<rect x="4" y="4" width="72" height="72" rx="22" fill="#FFF2B8" stroke="#F0B429" stroke-width="3"/>' +
+          '<path d="M18 22 L28 12 M62 22 L52 12" stroke="#F5A378" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="40" cy="43" r="24" fill="#FFD1B8"/>' +
+          '<path d="M22 28 L25 16 L34 24 Z" fill="#F5A378"/>' +
+          '<path d="M58 28 L55 16 L46 24 Z" fill="#F5A378"/>' +
+          '<circle cx="32" cy="41" r="4" fill="#232528"/>' +
+          '<circle cx="48" cy="41" r="4" fill="#232528"/>' +
+          '<circle cx="33.2" cy="39.8" r="1.4" fill="#FFFFFF"/>' +
+          '<circle cx="49.2" cy="39.8" r="1.4" fill="#FFFFFF"/>' +
+          '<path d="M36 49 Q40 53 44 49" fill="none" stroke="#232528" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<circle cx="58" cy="58" r="12" fill="#D9EAFB" stroke="#8CBDF0" stroke-width="2.5"/>' +
+          '<path d="M58 52 V58 L62 60" fill="none" stroke="#232528" stroke-width="2.2" stroke-linecap="round"/>' +
+        '</svg>';
+      }
+
+      function renderPetSVG(speciesId, colorKey, mood, equipped) {
+        var sp = PET_SPECIES.find(function(x) { return x.id === speciesId; }) || PET_SPECIES[0];
+        var pal = COLOR_PALETTES[colorKey] || { body: sp.body, ear: sp.ear, belly: sp.belly };
+        var eq = equipped || {};
+        var m = mood || 'happy';
+
+        var earsSVG = '';
+        if (sp.id === 'rabbit') {
+          earsSVG = '<ellipse cx="44" cy="24" rx="8" ry="20" fill="' + pal.body + '" stroke="' + pal.ear + '" stroke-width="2"/>' +
+                    '<ellipse cx="76" cy="24" rx="8" ry="20" fill="' + pal.body + '" stroke="' + pal.ear + '" stroke-width="2"/>';
+        } else if (sp.id === 'bear' || sp.id === 'panda' || sp.id === 'hamster') {
+          earsSVG = '<circle cx="36" cy="32" r="11" fill="' + pal.ear + '"/>' +
+                    '<circle cx="84" cy="32" r="11" fill="' + pal.ear + '"/>';
+        } else if (sp.id === 'penguin') {
+          earsSVG = '<path d="M26 62 Q16 74 28 84" fill="' + pal.ear + '"/>' +
+                    '<path d="M94 62 Q104 74 92 84" fill="' + pal.ear + '"/>';
+        } else {
+          earsSVG = '<polygon points="30,42 36,18 52,34" fill="' + pal.ear + '"/>' +
+                    '<polygon points="90,42 84,18 68,34" fill="' + pal.ear + '"/>';
+        }
+
+        var eyesSVG = '';
+        if (m === 'sleep') {
+          eyesSVG = '<path d="M43 54 Q49 59 55 54" fill="none" stroke="#232528" stroke-width="3" stroke-linecap="round"/>' +
+                    '<path d="M65 54 Q71 59 77 54" fill="none" stroke="#232528" stroke-width="3" stroke-linecap="round"/>' +
+                    '<text x="86" y="34" font-size="12" font-weight="bold" fill="#8CBDF0">Zzz</text>';
+        } else if (m === 'focus') {
+          eyesSVG = '<circle cx="49" cy="53" r="6" fill="#232528"/><circle cx="71" cy="53" r="6" fill="#232528"/>' +
+                    '<circle cx="51" cy="51" r="2" fill="#FFF"/><circle cx="73" cy="51" r="2" fill="#FFF"/>' +
+                    '<line x1="42" y1="44" x2="55" y2="47" stroke="#232528" stroke-width="2.5" stroke-linecap="round"/>' +
+                    '<line x1="78" y1="44" x2="65" y2="47" stroke="#232528" stroke-width="2.5" stroke-linecap="round"/>';
+        } else {
+          eyesSVG = '<circle cx="49" cy="53" r="6.5" fill="#232528"/><circle cx="71" cy="53" r="6.5" fill="#232528"/>' +
+                    '<circle cx="51" cy="51" r="2.3" fill="#FFF"/><circle cx="73" cy="51" r="2.3" fill="#FFF"/>';
+        }
+
+        var mouthSVG = '';
+        if (sp.id === 'penguin') {
+          mouthSVG = '<polygon points="55,61 65,61 60,69" fill="#F6AD55"/>';
+        } else if (m === 'happy') {
+          mouthSVG = '<path d="M53 64 Q60 72 67 64" fill="none" stroke="#232528" stroke-width="2.8" stroke-linecap="round"/>';
+        } else {
+          mouthSVG = '<path d="M55 65 Q60 68 65 65" fill="none" stroke="#232528" stroke-width="2.5" stroke-linecap="round"/>';
+        }
+
+        /* آیتم‌های پوشیده‌شده */
+        var clothesSVG = '';
+        if (eq.clothes === 'clt_bowtie') {
+          clothesSVG = '<polygon points="48,84 60,90 48,96" fill="#E69CBE"/><polygon points="72,84 60,90 72,96" fill="#E69CBE"/><circle cx="60" cy="90" r="3.5" fill="#F0B429"/>';
+        } else if (eq.clothes === 'clt_scarf') {
+          clothesSVG = '<rect x="36" y="80" width="48" height="11" rx="5" fill="#E53E3E"/><rect x="66" y="88" width="10" height="20" rx="4" fill="#C53030"/>';
+        } else if (eq.clothes === 'clt_hoodie') {
+          clothesSVG = '<path d="M32 84 Q60 96 88 84 L92 112 L28 112 Z" fill="#8CBDF0"/>';
+        }
+
+        var glassesSVG = '';
+        if (eq.glasses === 'gls_round') {
+          glassesSVG = '<circle cx="49" cy="53" r="10" fill="none" stroke="#2D3748" stroke-width="2.5"/><circle cx="71" cy="53" r="10" fill="none" stroke="#2D3748" stroke-width="2.5"/><line x1="59" y1="53" x2="61" y2="53" stroke="#2D3748" stroke-width="2.5"/>';
+        } else if (eq.glasses === 'gls_sun') {
+          glassesSVG = '<rect x="38" y="46" width="21" height="13" rx="4" fill="#1A202C"/><rect x="61" y="46" width="21" height="13" rx="4" fill="#1A202C"/><line x1="59" y1="51" x2="61" y2="51" stroke="#1A202C" stroke-width="3"/>';
+        } else if (eq.glasses === 'gls_star') {
+          glassesSVG = '<polygon points="49,42 52,49 59,49 53,54 55,61 49,57 43,61 45,54 39,49 46,49" fill="#F6E05E" stroke="#D69E2E" stroke-width="1.5"/>' +
+                       '<polygon points="71,42 74,49 81,49 75,54 77,61 71,57 65,61 67,54 61,49 68,49" fill="#F6E05E" stroke="#D69E2E" stroke-width="1.5"/>';
+        }
+
+        var hatSVG = '';
+        if (eq.hat === 'hat_crown') {
+          hatSVG = '<polygon points="44,30 48,16 55,24 60,13 65,24 72,16 76,30" fill="#F6E05E" stroke="#D69E2E" stroke-width="2"/>';
+        } else if (eq.hat === 'hat_cap') {
+          hatSVG = '<path d="M40 31 Q60 15 80 31 Z" fill="#63B3ED"/><rect x="56" y="28" width="28" height="5" rx="2.5" fill="#3182CE"/>';
+        } else if (eq.hat === 'hat_beanie') {
+          hatSVG = '<path d="M41 32 Q60 14 79 32 Z" fill="#F687B3"/><circle cx="60" cy="14" r="5" fill="#FFF2B8"/>';
+        } else if (eq.hat === 'hat_flower') {
+          hatSVG = '<circle cx="48" cy="27" r="5" fill="#F8D5E5"/><circle cx="60" cy="25" r="5.5" fill="#FFF2B8"/><circle cx="72" cy="27" r="5" fill="#D5F0D2"/>';
+        }
+
+        var accSVG = '';
+        if (eq.accessory === 'acc_medal') {
+          accSVG = '<circle cx="60" cy="102" r="7" fill="#F6E05E" stroke="#D69E2E" stroke-width="2"/>';
+        } else if (eq.accessory === 'acc_leaf') {
+          accSVG = '<path d="M84 74 Q96 66 94 80 Q84 82 84 74 Z" fill="#DD6B20"/>';
+        }
+
+        return '<svg width="100%" height="100%" viewBox="0 0 120 120" aria-hidden="true">' +
+          earsSVG +
+          '<ellipse cx="60" cy="92" rx="30" ry="24" fill="' + pal.body + '"/>' +
+          '<ellipse cx="60" cy="95" rx="19" ry="16" fill="' + pal.belly + '"/>' +
+          '<circle cx="60" cy="54" r="28" fill="' + pal.body + '"/>' +
+          '<circle cx="39" cy="61" r="4.5" fill="#F8D5E5" opacity="0.8"/>' +
+          '<circle cx="81" cy="61" r="4.5" fill="#F8D5E5" opacity="0.8"/>' +
+          eyesSVG +
+          mouthSVG +
+          clothesSVG +
+          glassesSVG +
+          hatSVG +
+          accSVG +
+        '</svg>';
+      }
+
+      /* =====================================================================
+         ۶. موتور تولید چالش‌های ذهنی پنج‌گانه (حافظه، منطق، ریاضی، تمرکز، پازل)
+         ===================================================================== */
+      var CAT_NAMES = {
+        memory: 'چالش حافظه',
+        logic: 'چالش منطق',
+        math: 'چالش ریاضی',
+        focus: 'چالش تمرکز',
+        puzzle: 'چالش پازل'
+      };
+
+      var DIFF_NAMES = {
+        easy: 'آسان',
+        medium: 'متوسط',
+        hard: 'سخت'
+      };
+
+      function generateChallenge(category, difficulty) {
+        var cats = ['memory', 'logic', 'math', 'focus', 'puzzle'];
+        var cat = (category && category !== 'random') ? category : cats[Math.floor(Math.random() * cats.length)];
+        var diff = difficulty || state.settings.defaultDifficulty || 'medium';
+
+        if (cat === 'math') {
+          var a, b, c, ans, qText;
+          if (diff === 'easy') {
+            a = Math.floor(Math.random() * 15) + 5;
+            b = Math.floor(Math.random() * 12) + 3;
+            ans = a + b;
+            qText = 'حاصل عبارت ' + formatNum(a + ' + ' + b) + ' کدام است؟';
+          } else if (diff === 'medium') {
+            a = Math.floor(Math.random() * 12) + 4;
+            b = Math.floor(Math.random() * 8) + 3;
+            c = Math.floor(Math.random() * 10) + 2;
+            ans = (a * b) + c;
+            qText = 'حاصل عبارت ' + formatNum('(' + a + ' × ' + b + ') + ' + c) + ' کدام است؟';
+          } else {
+            a = Math.floor(Math.random() * 15) + 12;
+            b = Math.floor(Math.random() * 9) + 6;
+            c = Math.floor(Math.random() * 20) + 10;
+            ans = (a * b) - c;
+            qText = 'حاصل عبارت ' + formatNum('(' + a + ' × ' + b + ') - ' + c) + ' کدام است؟';
+          }
+          var opts = [ans, ans + 2, ans - 3, ans + 5].sort(function() { return Math.random() - 0.5; });
+          return {
+            category: 'math',
+            difficulty: diff,
+            instruction: qText,
+            type: 'choice',
+            options: opts.map(function(n) { return { label: formatNum(n), value: String(n) }; }),
+            answer: String(ans)
+          };
+        }
+
+        if (cat === 'logic') {
+          var sequences = [
+            { diff: 'easy', seq: [2, 4, 6, 8], next: 10, hint: 'اعداد زوج متوالی' },
+            { diff: 'easy', seq: [5, 10, 15, 20], next: 25, hint: 'افزایش ۵ تایی' },
+            { diff: 'medium', seq: [3, 6, 12, 24], next: 48, hint: 'هر عدد دو برابر قبلی' },
+            { diff: 'medium', seq: [1, 4, 9, 16], next: 25, hint: 'مربع اعداد طبیعی' },
+            { diff: 'hard', seq: [2, 3, 5, 8, 13], next: 21, hint: 'جمع دو عدد قبلی' },
+            { diff: 'hard', seq: [100, 91, 83, 76], next: 70, hint: 'کاهش پلکانی' }
+          ];
+          var pool = sequences.filter(function(s) { return s.diff === diff; });
+          var item = pool[Math.floor(Math.random() * pool.length)];
+          var seqStr = item.seq.map(formatNum).join(' ، ') + ' ، ؟';
+          var lOpts = [item.next, item.next + 2, item.next - 1, item.next + 4].sort(function() { return Math.random() - 0.5; });
+          return {
+            category: 'logic',
+            difficulty: diff,
+            instruction: 'عدد بعدی در الگوی منطقی زیر کدام است؟ (' + seqStr + ')',
+            type: 'choice',
+            options: lOpts.map(function(n) { return { label: formatNum(n), value: String(n) }; }),
+            answer: String(item.next)
+          };
+        }
+
+        if (cat === 'focus') {
+          var count = diff === 'easy' ? 6 : (diff === 'medium' ? 9 : 12);
+          var shapes = ['دایره', 'مربع', 'مثلث', 'ستاره'];
+          var mainShape = shapes[Math.floor(Math.random() * shapes.length)];
+          var oddShape = shapes.filter(function(s) { return s !== mainShape; })[0];
+          var oddIndex = Math.floor(Math.random() * count);
+          var items = [];
+          for (var i = 0; i < count; i++) {
+            items.push(i === oddIndex ? oddShape : mainShape);
+          }
+          return {
+            category: 'focus',
+            difficulty: diff,
+            instruction: 'روی خانه متفاوت («' + oddShape + '») کلیک کنید و سپس دکمه بررسی را بزنید.',
+            type: 'grid_pick',
+            items: items,
+            answer: String(oddIndex)
+          };
+        }
+
+        if (cat === 'memory') {
+          var len = diff === 'easy' ? 3 : (diff === 'medium' ? 4 : 5);
+          var digits = [];
+          for (var m = 0; m < len; m++) {
+            digits.push(Math.floor(Math.random() * 9) + 1);
+          }
+          var code = digits.join('');
+          return {
+            category: 'memory',
+            difficulty: diff,
+            instruction: 'عدد زیر را به خاطر بسپارید؛ پس از چند ثانیه پنهان می‌شود و باید آن را وارد کنید:',
+            type: 'memory_code',
+            code: code,
+            answer: code
+          };
+        }
+
+        /* پازل: مرتب‌سازی اعداد به ترتیب صعودی */
+        var pCount = diff === 'easy' ? 4 : (diff === 'medium' ? 5 : 6);
+        var nums = [];
+        while (nums.length < pCount) {
+          var r = Math.floor(Math.random() * 40) + 10;
+          if (nums.indexOf(r) === -1) nums.push(r);
+        }
+        var sorted = nums.slice().sort(function(x, y) { return x - y; });
+        return {
+          category: 'puzzle',
+          difficulty: diff,
+          instruction: 'اعداد زیر را به ترتیب از کوچک به بزرگ به ترتیب انتخاب کنید:',
+          type: 'order_puzzle',
+          shuffled: nums,
+          answer: sorted.join(',')
+        };
+      }
+
+      /* =====================================================================
+         ۷. محاسبات پیشرفت، سطح، سکه و استمرار
+         ===================================================================== */
+      function computeStats() {
+        var total = state.history.length;
+        var solved = 0;
+        var totalTime = 0;
+        var validTimeCount = 0;
+        var fastestTime = 0;
+        var byCat = {
+          memory: { total: 0, solved: 0 },
+          logic: { total: 0, solved: 0 },
+          math: { total: 0, solved: 0 },
+          focus: { total: 0, solved: 0 },
+          puzzle: { total: 0, solved: 0 }
+        };
+
+        var solvedDaysSet = {};
+        var todayKey = getTodayKey();
+        var todaySolved = 0;
+
+        state.history.forEach(function(rec) {
+          if (byCat[rec.category]) {
+            byCat[rec.category].total++;
+          }
+          if (rec.success) {
+            solved++;
+            if (byCat[rec.category]) byCat[rec.category].solved++;
+            if (typeof rec.durationSec === 'number' && rec.durationSec > 0) {
+              totalTime += rec.durationSec;
+              validTimeCount++;
+              if (fastestTime === 0 || rec.durationSec < fastestTime) {
+                fastestTime = rec.durationSec;
+              }
+            }
+            var dayStr = rec.dateKey || getTodayKey(new Date(rec.timestamp));
+            solvedDaysSet[dayStr] = true;
+            if (dayStr === todayKey) todaySolved++;
+          }
+        });
+
+        /* محاسبه استمرار فعلی و بیشترین استمرار */
+        var sortedDays = Object.keys(solvedDaysSet).sort();
+        var bestStreak = 0;
+        var tempStreak = 0;
+        var prevDate = null;
+
+        sortedDays.forEach(function(dStr) {
+          var parts = dStr.split('-');
+          var cur = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          if (prevDate) {
+            var diffDays = Math.round((cur - prevDate) / 86400000);
+            if (diffDays === 1) {
+              tempStreak++;
+            } else {
+              tempStreak = 1;
+            }
+          } else {
+            tempStreak = 1;
+          }
+          if (tempStreak > bestStreak) bestStreak = tempStreak;
+          prevDate = cur;
+        });
+
+        /* استمرار فعلی (اگر امروز یا دیروز حل شده باشد) */
+        var currentStreak = 0;
+        var checkDate = new Date();
+        if (!solvedDaysSet[getTodayKey(checkDate)]) {
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+        while (solvedDaysSet[getTodayKey(checkDate)]) {
+          currentStreak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+
+        var level = Math.floor(state.profile.xp / 100) + 1;
+        var xpInLevel = state.profile.xp % 100;
+        var accuracy = total > 0 ? Math.round((solved / total) * 100) : 0;
+        var avgTime = validTimeCount > 0 ? Math.round(totalTime / validTimeCount) : 0;
+
+        return {
+          total: total,
+          solved: solved,
+          solvedCount: solved,
+          accuracy: accuracy,
+          avgTime: avgTime,
+          fastestTime: fastestTime,
+          currentStreak: currentStreak,
+          bestStreak: bestStreak,
+          level: level,
+          xpInLevel: xpInLevel,
+          byCat: byCat,
+          todaySolved: todaySolved,
+          totalCoinsEarned: state.profile.totalCoinsEarned
+        };
+      }
+
+      /* =====================================================================
+         ۸. مدیریت آلارم‌ها و شمارش معکوس زنده
+         ===================================================================== */
+      function getNextAlarmInfo() {
+        var activeAlarms = state.alarms.filter(function(a) { return a.enabled; });
+        if (activeAlarms.length === 0) return null;
+
+        var now = new Date();
+        var bestDiffMs = Infinity;
+        var bestAlarm = null;
+
+        activeAlarms.forEach(function(al) {
+          var parts = al.time.split(':');
+          var hh = Number(parts[0]);
+          var mm = Number(parts[1]);
+
+          for (var offset = 0; offset <= 7; offset++) {
+            var candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hh, mm, 0, 0);
+            if (candidate <= now) continue;
+            var dayOfWeek = candidate.getDay();
+            if (!al.days || al.days.length === 0 || al.days.indexOf(dayOfWeek) !== -1) {
+              var diff = candidate - now;
+              if (diff < bestDiffMs) {
+                bestDiffMs = diff;
+                bestAlarm = al;
+              }
+              break;
+            }
+          }
+        });
+
+        if (!bestAlarm) return null;
+        var totalMins = Math.ceil(bestDiffMs / 60000);
+        var hrs = Math.floor(totalMins / 60);
+        var mins = totalMins % 60;
+        var countdownStr = hrs > 0
+          ? formatNum(hrs + ' ساعت و ' + mins + ' دقیقه دیگر')
+          : formatNum(mins + ' دقیقه دیگر');
+
+        return { alarm: bestAlarm, countdown: countdownStr };
+      }
+
+      function checkAlarmsTick() {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        var timeKey = hh + ':' + mm;
+        var minuteStamp = getTodayKey(now) + '_' + timeKey;
+
+        if (state.lastTriggeredMinute !== minuteStamp && !state.activeChallenge) {
+          var dayOfWeek = now.getDay();
+          var due = state.alarms.find(function(al) {
+            return al.enabled && al.time === timeKey && (!al.days || al.days.length === 0 || al.days.indexOf(dayOfWeek) !== -1);
+          });
+          if (due) {
+            state.lastTriggeredMinute = minuteStamp;
+            triggerAlarmChallenge(due, false);
+          }
+        }
+
+        /* به‌روزرسانی شمارش معکوس صفحه خانه */
+        var info = getNextAlarmInfo();
+        var timeEl = document.getElementById('homeNextAlarmTime');
+        var cdEl = document.getElementById('homeNextAlarmCountdown');
+        var badgeEl = document.getElementById('homeAlarmStatusBadge');
+        if (info) {
+          timeEl.textContent = formatNum(info.alarm.time);
+          cdEl.textContent = (info.alarm.title || 'آلارم') + ' — ' + info.countdown;
+          badgeEl.textContent = 'فعال';
+          badgeEl.style.backgroundColor = 'var(--pastel-green)';
+        } else {
+          timeEl.textContent = 'تنظیم نشده';
+          cdEl.textContent = 'هیچ آلارم فعالی وجود ندارد.';
+          badgeEl.textContent = 'غیرفعال';
+          badgeEl.style.backgroundColor = 'var(--bg-tertiary)';
+        }
+      }
+
+      /* =====================================================================
+         ۹. اجرای چالش بیدارباش و نمایش پیام صبحگاهی
+         ===================================================================== */
+      var challengeTimerInterval = null;
+      var memoryHideTimeout = null;
+
+      function triggerAlarmChallenge(alarmObj, isPractice) {
+        var cat = alarmObj ? alarmObj.category : 'random';
+        var diff = alarmObj ? alarmObj.difficulty : state.settings.defaultDifficulty;
+        var ch = generateChallenge(cat, diff);
+
+        state.activeChallenge = {
+          alarm: alarmObj,
+          isPractice: !!isPractice,
+          data: ch,
+          startTime: Date.now(),
+          selectedValue: '',
+          orderedSelection: []
+        };
+
+        if (!isPractice) {
+          startAlarmSoundLoop();
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try {
+              new Notification('Brain Up - وقت بیدار شدن!', {
+                body: 'برای خاموش کردن آلارم، چالش ذهنی را حل کنید.'
+              });
+            } catch (e) {}
+          }
+        }
+
+        renderChallengeUI();
+        document.getElementById('challengeScreen').classList.add('open');
+      }
+
+      function renderChallengeUI() {
+        var ac = state.activeChallenge;
+        if (!ac) return;
+        var ch = ac.data;
+
+        document.getElementById('chAlarmTitleBadge').textContent = ac.isPractice
+          ? 'حالت تمرین بیدارباش'
+          : (ac.alarm && ac.alarm.title ? ac.alarm.title : 'آلارم فعال');
+        document.getElementById('chCategoryTitle').textContent = CAT_NAMES[ch.category];
+        document.getElementById('chDifficultyLabel').textContent = 'درجه سختی: ' + DIFF_NAMES[ch.difficulty];
+        document.getElementById('chPetMini').innerHTML = renderPetSVG(state.profile.petSpecies, state.profile.petColor, 'focus', state.profile.equipped);
+        document.getElementById('chInstruction').textContent = ch.instruction;
+
+        var fb = document.getElementById('chFeedbackBox');
+        fb.style.display = 'none';
+        fb.textContent = '';
+
+        var area = document.getElementById('chInteractiveArea');
+        area.innerHTML = '';
+
+        if (memoryHideTimeout) clearTimeout(memoryHideTimeout);
+
+        if (ch.type === 'choice') {
+          var wrap = document.createElement('div');
+          wrap.className = 'challenge-options';
+          ch.options.forEach(function(opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+            btn.textContent = opt.label;
+            btn.addEventListener('click', function() {
+              ac.selectedValue = opt.value;
+              Array.from(wrap.children).forEach(function(b) {
+                b.style.backgroundColor = '';
+                b.style.borderColor = '';
+              });
+              btn.style.backgroundColor = 'var(--pastel-yellow)';
+              btn.style.borderColor = 'var(--accent-primary)';
+            });
+            wrap.appendChild(btn);
+          });
+          area.appendChild(wrap);
+        } else if (ch.type === 'grid_pick') {
+          var grid = document.createElement('div');
+          grid.className = 'challenge-grid';
+          ch.items.forEach(function(label, idx) {
+            var tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'challenge-tile';
+            tile.textContent = label;
+            tile.addEventListener('click', function() {
+              ac.selectedValue = String(idx);
+              Array.from(grid.children).forEach(function(t) { t.classList.remove('selected'); });
+              tile.classList.add('selected');
+            });
+            grid.appendChild(tile);
+          });
+          area.appendChild(grid);
+        } else if (ch.type === 'memory_code') {
+          var codeBox = document.createElement('div');
+          codeBox.style.cssText = 'font-size:28px;font-weight:bold;text-align:center;padding:18px;background:var(--pastel-yellow);border-radius:16px;letter-spacing:6px;margin-bottom:12px;';
+          codeBox.textContent = formatNum(ch.code);
+
+          var input = document.createElement('input');
+          input.type = 'tel';
+          input.className = 'form-control';
+          input.placeholder = 'عدد نمایش‌داده‌شده را اینجا وارد کنید...';
+          input.style.cssText = 'text-align:center;font-size:18px;font-weight:bold;display:none;';
+          input.addEventListener('input', function() {
+            ac.selectedValue = input.value.trim();
+          });
+
+          area.appendChild(codeBox);
+          area.appendChild(input);
+
+          memoryHideTimeout = setTimeout(function() {
+            codeBox.textContent = '؟ ؟ ؟';
+            codeBox.style.background = 'var(--bg-tertiary)';
+            input.style.display = 'block';
+            input.focus();
+          }, 3200);
+        } else if (ch.type === 'order_puzzle') {
+          var statusLine = document.createElement('div');
+          statusLine.style.cssText = 'margin-bottom:10px;font-size:13px;font-weight:bold;color:var(--text-secondary);';
+          statusLine.textContent = 'ترتیب انتخاب‌شده: (هنوز انتخاب نکرده‌اید)';
+
+          var pGrid = document.createElement('div');
+          pGrid.className = 'challenge-grid';
+
+          var resetOrderBtn = document.createElement('button');
+          resetOrderBtn.type = 'button';
+          resetOrderBtn.className = 'btn btn-sm';
+          resetOrderBtn.textContent = 'پاک کردن انتخاب‌ها';
+          resetOrderBtn.style.marginTop = '10px';
+
+          ch.shuffled.forEach(function(num) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'challenge-tile';
+            btn.textContent = formatNum(num);
+            btn.addEventListener('click', function() {
+              if (ac.orderedSelection.indexOf(num) !== -1) return;
+              ac.orderedSelection.push(num);
+              btn.classList.add('selected');
+              ac.selectedValue = ac.orderedSelection.join(',');
+              statusLine.textContent = 'ترتیب انتخاب‌شده: ' + ac.orderedSelection.map(formatNum).join(' ← ');
+            });
+            pGrid.appendChild(btn);
+          });
+
+          resetOrderBtn.addEventListener('click', function() {
+            ac.orderedSelection = [];
+            ac.selectedValue = '';
+            statusLine.textContent = 'ترتیب انتخاب‌شده: (هنوز انتخاب نکرده‌اید)';
+            Array.from(pGrid.children).forEach(function(b) { b.classList.remove('selected'); });
+          });
+
+          area.appendChild(statusLine);
+          area.appendChild(pGrid);
+          area.appendChild(resetOrderBtn);
+        }
+
+        if (challengeTimerInterval) clearInterval(challengeTimerInterval);
+        challengeTimerInterval = setInterval(function() {
+          if (!state.activeChallenge) return;
+          var sec = Math.floor((Date.now() - state.activeChallenge.startTime) / 1000);
+          document.getElementById('chTimerBadge').textContent = 'زمان: ' + formatNum(sec) + ' ثانیه';
+        }, 500);
+      }
+
+      function normalizeDigitsInput(str) {
+        var fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(str || '').replace(/[۰-۹]/g, function(ch) {
+          return String(fa.indexOf(ch));
+        });
+      }
+
+      function handleChallengeSubmit() {
+        var ac = state.activeChallenge;
+        if (!ac) return;
+        var ch = ac.data;
+        var userAns = normalizeDigitsInput(ac.selectedValue).trim();
+        var fb = document.getElementById('chFeedbackBox');
+
+        if (!userAns) {
+          fb.style.display = 'block';
+          fb.style.backgroundColor = 'var(--pastel-orange)';
+          fb.textContent = 'لطفاً ابتدا پاسخ خود را انتخاب یا وارد کنید.';
+          return;
+        }
+
+        var isCorrect = (userAns === ch.answer);
+        var durationSec = Math.max(1, Math.round((Date.now() - ac.startTime) / 1000));
+
+        if (isCorrect) {
+          stopAlarmSoundLoop();
+          if (challengeTimerInterval) clearInterval(challengeTimerInterval);
+
+          var xpGain = ch.difficulty === 'easy' ? 10 : (ch.difficulty === 'hard' ? 30 : 20);
+          var coinGain = ch.difficulty === 'easy' ? 5 : (ch.difficulty === 'hard' ? 15 : 10);
+
+          state.profile.xp += xpGain;
+          state.profile.coins += coinGain;
+          state.profile.totalCoinsEarned += coinGain;
+
+          state.history.unshift({
+            id: 'ch_' + Date.now(),
+            timestamp: new Date().toISOString(),
+            dateKey: getTodayKey(),
+            category: ch.category,
+            difficulty: ch.difficulty,
+            success: true,
+            durationSec: durationSec,
+            xp: xpGain,
+            coins: coinGain
+          });
+
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          saveToIDB(STORAGE_KEYS.HISTORY, state.history);
+
+          document.getElementById('challengeScreen').classList.remove('open');
+          state.activeChallenge = null;
+          openMorningMessageScreen(xpGain, coinGain);
+          renderAll();
+        } else {
+          /* ثبت تلاش ناموفق بدون تنبیه شدید */
+          state.history.unshift({
+            id: 'ch_' + Date.now(),
+            timestamp: new Date().toISOString(),
+            dateKey: getTodayKey(),
+            category: ch.category,
+            difficulty: ch.difficulty,
+            success: false,
+            durationSec: durationSec,
+            xp: 0,
+            coins: 0
+          });
+          saveToIDB(STORAGE_KEYS.HISTORY, state.history);
+
+          fb.style.display = 'block';
+          fb.style.backgroundColor = 'var(--danger-bg)';
+          fb.style.color = 'var(--danger-text)';
+          fb.textContent = 'پاسخ دقیق نبود! نگران نباش، امتیازی کم نشد. دوباره تلاش کن یا سؤال دیگری بزن.';
+          renderAll();
+        }
+      }
+
+      function pickRandomMorningMessage() {
+        var candidates = MORNING_MESSAGES.filter(function(m) {
+          return state.recentMsgIds.indexOf(m.id) === -1;
+        });
+        if (candidates.length === 0) {
+          state.recentMsgIds = [];
+          candidates = MORNING_MESSAGES;
+        }
+        var chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        state.recentMsgIds.push(chosen.id);
+        if (state.recentMsgIds.length > 10) state.recentMsgIds.shift();
+        saveToIDB(STORAGE_KEYS.RECENT_MSGS, state.recentMsgIds);
+        return chosen;
+      }
+
+      function openMorningMessageScreen(xpGain, coinGain) {
+        var msgObj = pickRandomMorningMessage();
+        document.getElementById('mmRewardsText').textContent = formatNum('+' + xpGain + ' XP و +' + coinGain + ' سکه به حساب شما اضافه شد!');
+        document.getElementById('mmCategoryBadge').textContent = msgObj.cat;
+        document.getElementById('mmMessageText').textContent = '«' + msgObj.text + '»';
+        document.getElementById('mmPetDisplay').innerHTML = renderPetSVG(state.profile.petSpecies, state.profile.petColor, 'happy', state.profile.equipped);
+        document.getElementById('mmPetComment').textContent = state.profile.petName + ' با خوشحالی برای موفقیت صبحگاهی تو دست می‌زند!';
+        document.getElementById('morningMessageScreen').classList.add('open');
+      }
+
+      /* =====================================================================
+         ۱۰. رندر صفحات و رابط کاربری
+         ===================================================================== */
+      var NAV_PAGES = [
+        { id: 'home', label: 'خانه' },
+        { id: 'alarms', label: 'آلارم‌ها' },
+        { id: 'mypet', label: 'حیوان من' },
+        { id: 'wardrobe', label: 'کمد لباس' },
+        { id: 'shop', label: 'فروشگاه' },
+        { id: 'room', label: 'اتاق حیوان' },
+        { id: 'seasonal', label: 'مجموعه‌های فصلی' },
+        { id: 'progress', label: 'آمار و پیشرفت' },
+        { id: 'settings', label: 'تنظیمات' }
+      ];
+
+      function switchPage(pageId) {
+        state.currentPage = pageId;
+        document.querySelectorAll('.page-section').forEach(function(sec) {
+          sec.classList.toggle('active', sec.id === 'page-' + pageId);
+        });
+        document.querySelectorAll('[data-nav]').forEach(function(btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
+        });
+        var found = NAV_PAGES.find(function(p) { return p.id === pageId; });
+        document.getElementById('headerPageTitle').textContent = found ? found.label : 'خانه';
+        document.getElementById('mobileDrawerModal').classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderNavigation() {
+        var desktopNav = document.getElementById('desktopNav');
+        var drawerList = document.getElementById('drawerNavList');
+        desktopNav.innerHTML = '';
+        drawerList.innerHTML = '';
+
+        NAV_PAGES.forEach(function(p) {
+          var btn1 = document.createElement('button');
+          btn1.type = 'button';
+          btn1.className = 'nav-item' + (state.currentPage === p.id ? ' active' : '');
+          btn1.setAttribute('data-nav', p.id);
+          btn1.textContent = p.label;
+          btn1.addEventListener('click', function() { switchPage(p.id); });
+          desktopNav.appendChild(btn1);
+
+          var btn2 = btn1.cloneNode(true);
+          btn2.addEventListener('click', function() { switchPage(p.id); });
+          drawerList.appendChild(btn2);
+        });
+      }
+
+      function renderHome() {
+        var st = computeStats();
+        var prof = state.profile;
+
+        document.getElementById('hdrStreak').textContent = formatNum(st.currentStreak);
+        document.getElementById('hdrCoins').textContent = formatNum(prof.coins);
+        document.getElementById('headerDateText').textContent = formatDateDisplay();
+
+        document.getElementById('homePetName').textContent = prof.petName;
+        document.getElementById('homeMsgPetName').textContent = prof.petName;
+        document.getElementById('homeLevelBadge').textContent = 'سطح ' + formatNum(st.level);
+        document.getElementById('homeXpLabel').textContent = 'امتیاز تجربه (XP): ' + formatNum(st.xpInLevel) + ' / ' + formatNum(100);
+        document.getElementById('homeNextLevelText').textContent = formatNum(100 - st.xpInLevel) + ' XP تا سطح بعد';
+        document.getElementById('homeXpBar').style.width = st.xpInLevel + '%';
+
+        var greetName = prof.userName ? prof.userName + ' عزیز، ' : '';
+        document.getElementById('homeGreetingText').textContent = greetName + 'بیا با هم ذهنمون رو قوی‌تر کنیم!';
+
+        var stage = document.getElementById('homePetStage');
+        stage.style.background = prof.room.wall === 'room_wall_spring'
+          ? 'linear-gradient(180deg, #F8D5E5 0%, #D5F0D2 100%)'
+          : (prof.room.wall === 'room_wall_night'
+            ? 'linear-gradient(180deg, #2D3748 0%, #4A5568 100%)'
+            : 'linear-gradient(180deg, var(--pastel-yellow) 0%, var(--bg-tertiary) 100%)');
+
+        document.getElementById('homePetCanvas').innerHTML = renderPetSVG(prof.petSpecies, prof.petColor, state.petMood, prof.equipped);
+
+        document.getElementById('homeDailyGoalText').textContent = formatNum(st.todaySolved) + ' از ' + formatNum(1) + ' چالش';
+        document.getElementById('homeDailyGoalSub').textContent = st.todaySolved >= 1
+          ? 'هدف امروز با موفقیت تکمیل شد!'
+          : 'یک چالش صبحگاهی حل کن!';
+
+        var unlocked = ACHIEVEMENTS_LIST.filter(function(a) { return a.check(st, prof); });
+        document.getElementById('homeAchievementsCount').textContent = formatNum(unlocked.length) + ' از ' + formatNum(ACHIEVEMENTS_LIST.length) + ' دستاورد';
+        document.getElementById('homeLastAchievement').textContent = unlocked.length > 0
+          ? unlocked[unlocked.length - 1].title
+          : 'هنوز دستاوردی باز نشده';
+      }
+
+      function renderAlarms() {
+        var container = document.getElementById('alarmsListContainer');
+        var q = normalizePersian(document.getElementById('alarmSearchInput').value);
+        var statusF = document.getElementById('alarmStatusFilter').value;
+        var diffF = document.getElementById('alarmDiffFilter').value;
+
+        var filtered = state.alarms.filter(function(al) {
+          if (statusF === 'active' && !al.enabled) return false;
+          if (statusF === 'inactive' && al.enabled) return false;
+          if (diffF !== 'all' && al.difficulty !== diffF) return false;
+          if (q && normalizePersian(al.title + ' ' + al.time).indexOf(q) === -1) return false;
+          return true;
+        });
+
+        container.innerHTML = '';
+        if (filtered.length === 0) {
+          var empty = document.createElement('div');
+          empty.style.cssText = 'text-align:center;padding:28px 12px;color:var(--text-secondary);';
+          empty.textContent = state.alarms.length === 0
+            ? 'هنوز هیچ آلارمی نساخته‌اید. روی دکمه «افزودن آلارم جدید» بزنید.'
+            : 'آلارمی با این فیلتر یافت نشد.';
+          container.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function(al) {
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.style.cssText = 'margin-bottom:10px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;';
+
+          var daysText = (!al.days || al.days.length === 0 || al.days.length === 7)
+            ? 'همه روزها'
+            : al.days.map(function(dId) {
+                var found = DAYS_LIST.find(function(x) { return x.id === dId; });
+                return found ? found.full : '';
+              }).join('، ');
+
+          var left = document.createElement('div');
+          left.innerHTML = '<div style="font-size:22px;font-weight:bold;">' + formatNum(al.time) + '</div>' +
+            '<div style="font-weight:bold;font-size:13px;">' + (al.title ? al.title.replace(/</g, '&lt;') : 'بیدارباش روزانه') + '</div>' +
+            '<div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">' + daysText + ' • سختی: ' + DIFF_NAMES[al.difficulty] + '</div>';
+
+          var right = document.createElement('div');
+          right.style.cssText = 'display:flex;align-items:center;gap:8px;';
+
+          var toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'switch-btn' + (al.enabled ? ' on' : '');
+          toggleBtn.setAttribute('aria-label', al.enabled ? 'غیرفعال کردن آلارم' : 'فعال کردن آلارم');
+          toggleBtn.innerHTML = '<span class="switch-knob"></span>';
+          toggleBtn.addEventListener('click', function() {
+            al.enabled = !al.enabled;
+            saveToIDB(STORAGE_KEYS.ALARMS, state.alarms);
+            renderAlarms();
+            checkAlarmsTick();
+            showToast(al.enabled ? 'آلارم فعال شد.' : 'آلارم غیرفعال شد.', 'success');
+          });
+
+          var testNowBtn = document.createElement('button');
+          testNowBtn.type = 'button';
+          testNowBtn.className = 'btn btn-sm btn-blue';
+          testNowBtn.textContent = 'تست زنگ';
+          testNowBtn.addEventListener('click', function() {
+            triggerAlarmChallenge(al, false);
+          });
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'ویرایش';
+          editBtn.addEventListener('click', function() {
+            openAlarmModal(al);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', function() {
+            askConfirm('حذف آلارم', 'آیا از حذف این آلارم مطمئن هستید؟ تاریخچه چالش‌های قبلی شما حفظ خواهد شد.').then(function(ok) {
+              if (!ok) return;
+              state.alarms = state.alarms.filter(function(item) { return item.id !== al.id; });
+              saveToIDB(STORAGE_KEYS.ALARMS, state.alarms);
+              renderAlarms();
+              checkAlarmsTick();
+              showToast('آلارم حذف شد.', 'warning');
+            });
+          });
+
+          right.appendChild(testNowBtn);
+          right.appendChild(editBtn);
+          right.appendChild(delBtn);
+          right.appendChild(toggleBtn);
+
+          card.appendChild(left);
+          card.appendChild(right);
+          container.appendChild(card);
+        });
+      }
+
+      function renderMyPet() {
+        var prof = state.profile;
+        var st = computeStats();
+
+        document.getElementById('myPetAvatar').innerHTML = renderPetSVG(prof.petSpecies, prof.petColor, state.petMood, prof.equipped);
+        document.getElementById('editPetNameInput').value = prof.petName;
+        document.getElementById('editPetColorSelect').value = prof.petColor;
+
+        var spGrid = document.getElementById('myPetSpeciesGrid');
+        spGrid.innerHTML = '';
+        PET_SPECIES.forEach(function(sp) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'item-card' + (prof.petSpecies === sp.id ? ' equipped' : '');
+          btn.style.padding = '8px';
+          btn.innerHTML = '<div style="width:48px;height:48px;">' + renderPetSVG(sp.id, 'default', 'happy', {}) + '</div>' +
+            '<span style="font-size:11px;font-weight:bold;">' + sp.name + '</span>';
+          btn.addEventListener('click', function() {
+            prof.petSpecies = sp.id;
+            saveToIDB(STORAGE_KEYS.PROFILE, prof);
+            renderAll();
+            showToast('حیوان مجازی به ' + sp.name + ' تغییر یافت!', 'success');
+          });
+          spGrid.appendChild(btn);
+        });
+
+        var achGrid = document.getElementById('achievementsGrid');
+        achGrid.innerHTML = '';
+        ACHIEVEMENTS_LIST.forEach(function(ach) {
+          var isDone = ach.check(st, prof);
+          var card = document.createElement('div');
+          card.className = 'card ' + (isDone ? 'card-pastel-gold' : '');
+          card.style.marginBottom = '0';
+          card.innerHTML = '<div style="font-weight:bold;font-size:13px;margin-bottom:4px;">' + ach.title + '</div>' +
+            '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">' + ach.desc + '</div>' +
+            '<span class="badge">' + (isDone ? 'باز شده' : 'قفل') + '</span>';
+          achGrid.appendChild(card);
+        });
+      }
+
+      var wardrobeFilterCat = 'all';
+      function renderWardrobe() {
+        var prof = state.profile;
+        document.getElementById('wardrobePetAvatar').innerHTML = renderPetSVG(prof.petSpecies, prof.petColor, 'happy', prof.equipped);
+
+        var eqNames = Object.keys(prof.equipped)
+          .map(function(slot) { return prof.equipped[slot]; })
+          .filter(Boolean)
+          .map(function(id) {
+            var it = SHOP_CATALOG.find(function(x) { return x.id === id; });
+            return it ? it.name : '';
+          });
+
+        document.getElementById('equippedItemsSummary').textContent = eqNames.length > 0
+          ? 'آیتم‌های پوشیده‌شده: ' + eqNames.join('، ')
+          : 'هیچ اکسسوری یا لباسی پوشیده نشده است.';
+
+        var grid = document.getElementById('wardrobeItemsGrid');
+        grid.innerHTML = '';
+
+        var wearableItems = SHOP_CATALOG.filter(function(it) {
+          if (it.category === 'room') return false;
+          if (wardrobeFilterCat !== 'all' && it.category !== wardrobeFilterCat) return false;
+          return true;
+        });
+
+        wearableItems.forEach(function(it) {
+          var owned = prof.ownedItems.indexOf(it.id) !== -1;
+          var equipped = prof.equipped[it.category] === it.id;
+
+          var card = document.createElement('div');
+          card.className = 'item-card' + (equipped ? ' equipped' : '');
+          card.innerHTML = '<div style="font-weight:bold;font-size:13px;">' + it.name + '</div>' +
+            '<div style="font-size:11px;color:var(--text-secondary);">' + it.desc + '</div>';
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm ' + (equipped ? 'btn-danger' : (owned ? 'btn-primary' : ''));
+          if (!owned) {
+            btn.textContent = 'قفل (' + formatNum(it.price) + ' سکه در فروشگاه)';
+            btn.disabled = true;
+          } else if (equipped) {
+            btn.textContent = 'برداشتن آیتم';
+            btn.addEventListener('click', function() {
+              prof.equipped[it.category] = null;
+              saveToIDB(STORAGE_KEYS.PROFILE, prof);
+              renderAll();
+            });
+          } else {
+            btn.textContent = 'پوشاندن';
+            btn.addEventListener('click', function() {
+              prof.equipped[it.category] = it.id;
+              saveToIDB(STORAGE_KEYS.PROFILE, prof);
+              renderAll();
+            });
+          }
+
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      var shopFilterCat = 'all';
+      function renderShop() {
+        var prof = state.profile;
+        document.getElementById('shopCoinsDisplay').textContent = formatNum(prof.coins);
+
+        var q = normalizePersian(document.getElementById('shopSearchInput').value);
+        var statusF = document.getElementById('shopStatusFilter').value;
+        var sortBy = document.getElementById('shopSortSelect').value;
+
+        var items = SHOP_CATALOG.filter(function(it) {
+          var owned = prof.ownedItems.indexOf(it.id) !== -1;
+          if (shopFilterCat === 'seasonal' && it.season === 'none') return false;
+          if (shopFilterCat !== 'all' && shopFilterCat !== 'seasonal' && it.category !== shopFilterCat) return false;
+          if (statusF === 'owned' && !owned) return false;
+          if (statusF === 'available' && owned) return false;
+          if (q && normalizePersian(it.name + ' ' + it.desc).indexOf(q) === -1) return false;
+          return true;
+        });
+
+        if (sortBy === 'price_asc') {
+          items.sort(function(a, b) { return a.price - b.price; });
+        } else if (sortBy === 'price_desc') {
+          items.sort(function(a, b) { return b.price - a.price; });
+        }
+
+        var grid = document.getElementById('shopItemsGrid');
+        grid.innerHTML = '';
+
+        if (items.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-secondary);">آیتمی با این مشخصات یافت نشد.</div>';
+          return;
+        }
+
+        items.forEach(function(it) {
+          var owned = prof.ownedItems.indexOf(it.id) !== -1;
+          var card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = '<span class="badge">' + formatNum(it.price) + ' سکه</span>' +
+            '<div style="font-weight:bold;font-size:14px;">' + it.name + '</div>' +
+            '<div style="font-size:12px;color:var(--text-secondary);flex:1;">' + it.desc + '</div>';
+
+          var buyBtn = document.createElement('button');
+          buyBtn.type = 'button';
+          buyBtn.className = 'btn btn-sm ' + (owned ? 'btn-success' : 'btn-primary');
+          if (owned) {
+            buyBtn.textContent = 'خریداری شده';
+            buyBtn.disabled = true;
+          } else {
+            buyBtn.textContent = 'خرید آیتم';
+            buyBtn.addEventListener('click', function() {
+              if (prof.coins < it.price) {
+                showToast('سکه کافی ندارید! با حل چالش صبحگاهی سکه کسب کنید.', 'error');
+                return;
+              }
+              askConfirm('تأیید خرید', 'آیا «' + it.name + '» را به قیمت ' + formatNum(it.price) + ' سکه خریداری می‌کنید؟').then(function(ok) {
+                if (!ok) return;
+                if (prof.coins < it.price || prof.ownedItems.indexOf(it.id) !== -1) return;
+                prof.coins -= it.price;
+                prof.ownedItems.push(it.id);
+                saveToIDB(STORAGE_KEYS.PROFILE, prof);
+                renderAll();
+                showToast('خرید «' + it.name + '» با موفقیت انجام شد!', 'success');
+              });
+            });
+          }
+
+          card.appendChild(buyBtn);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderPetRoom() {
+        var prof = state.profile;
+        var wallSel = document.getElementById('roomWallSelect');
+        var furnSel = document.getElementById('roomFurnitureSelect');
+        var decorSel = document.getElementById('roomDecorSelect');
+
+        wallSel.innerHTML = '<option value="default">دیوار کرم پاستیلی کلاسیک</option>';
+        furnSel.innerHTML = '<option value="default">فرش نرم و کوسن ساده</option>';
+        decorSel.innerHTML = '<option value="default">پنجره آفتابی صبحگاهی</option>';
+
+        SHOP_CATALOG.filter(function(it) { return it.category === 'room'; }).forEach(function(it) {
+          var owned = prof.ownedItems.indexOf(it.id) !== -1;
+          var opt = document.createElement('option');
+          opt.value = it.id;
+          opt.textContent = it.name + (owned ? '' : ' (قفل - در فروشگاه)');
+          opt.disabled = !owned;
+          if (it.roomSlot === 'wall') wallSel.appendChild(opt);
+          if (it.roomSlot === 'furniture') furnSel.appendChild(opt);
+          if (it.roomSlot === 'decor') decorSel.appendChild(opt);
+        });
+
+        wallSel.value = prof.room.wall || 'default';
+        furnSel.value = prof.room.furniture || 'default';
+        decorSel.value = prof.room.decor || 'default';
+
+        var wallColor = prof.room.wall === 'room_wall_spring' ? '#F8D5E5' : (prof.room.wall === 'room_wall_night' ? '#2D3748' : '#FFF2B8');
+        var floorColor = prof.room.wall === 'room_wall_night' ? '#4A5568' : '#FFD1B8';
+
+        var stage = document.getElementById('roomPreviewStage');
+        stage.innerHTML = '<div style="position:relative;height:240px;background:' + wallColor + ';display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">' +
+          '<div style="position:absolute;top:24px;right:24px;width:64px;height:64px;border-radius:14px;background:#D9EAFB;border:4px solid #FFF;"></div>' +
+          (prof.room.decor === 'room_decor_plant' ? '<div style="position:absolute;bottom:48px;left:28px;font-weight:bold;background:#D5F0D2;padding:6px 12px;border-radius:12px;">گیاه سبز</div>' : '') +
+          (prof.room.decor === 'room_decor_lamp' ? '<div style="position:absolute;bottom:48px;left:28px;font-weight:bold;background:#F3E5B8;padding:6px 12px;border-radius:12px;">آباژور گرم</div>' : '') +
+          '<div style="width:140px;height:140px;z-index:2;margin-bottom:14px;" class="pet-avatar-box">' + renderPetSVG(prof.petSpecies, prof.petColor, 'happy', prof.equipped) + '</div>' +
+          '<div style="width:100%;height:54px;background:' + floorColor + ';border-top:2px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;">' +
+          (prof.room.furniture === 'room_bed_cloud' ? 'تخت ابری نرم فعال است' : 'اتاق دنج ' + prof.petName) +
+          '</div></div>';
+      }
+
+      function renderSeasonal() {
+        var seasons = [
+          { id: 'spring', name: 'مجموعه بهار', color: 'card-pastel-green' },
+          { id: 'summer', name: 'مجموعه تابستان', color: 'card-pastel-yellow' },
+          { id: 'autumn', name: 'مجموعه پاییز', color: 'card-pastel-orange' },
+          { id: 'winter', name: 'مجموعه زمستان', color: 'card-pastel-blue' }
+        ];
+        var container = document.getElementById('seasonalContainer');
+        container.innerHTML = '';
+
+        seasons.forEach(function(s) {
+          var items = SHOP_CATALOG.filter(function(it) { return it.season === s.id; });
+          var ownedCount = items.filter(function(it) { return state.profile.ownedItems.indexOf(it.id) !== -1; }).length;
+          var pct = items.length > 0 ? Math.round((ownedCount / items.length) * 100) : 0;
+
+          var card = document.createElement('div');
+          card.className = 'card ' + s.color;
+          card.style.marginBottom = '0';
+          card.innerHTML = '<div class="card-title"><span>' + s.name + '</span><span class="badge">' + formatNum(pct) + '٪ تکمیل</span></div>' +
+            '<div class="progress-bar-wrap" style="margin-bottom:10px;"><div class="progress-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div style="font-size:12px;margin-bottom:10px;">آیتم‌های این فصل: ' + items.map(function(i) { return i.name; }).join('، ') + '</div>';
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm';
+          btn.textContent = 'مشاهده در فروشگاه';
+          btn.addEventListener('click', function() {
+            shopFilterCat = 'seasonal';
+            switchPage('shop');
+            renderShop();
+          });
+          card.appendChild(btn);
+          container.appendChild(card);
+        });
+      }
+
+      function renderProgress() {
+        var st = computeStats();
+        document.getElementById('statSolvedCount').textContent = formatNum(st.solved);
+        document.getElementById('statAccuracy').textContent = st.total > 0 ? formatNum(st.accuracy) + '٪' : '۰٪ (بدون ثبت)';
+        document.getElementById('statAvgTime').textContent = formatNum(st.avgTime) + ' ثانیه';
+        document.getElementById('statBestStreak').textContent = formatNum(st.bestStreak) + ' روز';
+
+        /* نمودار میله‌ای ۷ روز اخیر */
+        var barsWrap = document.getElementById('weeklyChartBars');
+        barsWrap.innerHTML = '';
+        var daysData = [];
+        var maxVal = 1;
+        for (var i = 6; i >= 0; i--) {
+          var d = new Date();
+          d.setDate(d.getDate() - i);
+          var key = getTodayKey(d);
+          var cnt = state.history.filter(function(h) { return h.success && (h.dateKey || getTodayKey(new Date(h.timestamp))) === key; }).length;
+          if (cnt > maxVal) maxVal = cnt;
+          var wShort = ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'][d.getDay()];
+          daysData.push({ label: wShort, count: cnt });
+        }
+
+        daysData.forEach(function(item) {
+          var col = document.createElement('div');
+          col.className = 'chart-col';
+          var hPct = Math.max(8, Math.round((item.count / maxVal) * 100));
+          col.innerHTML = '<span style="font-size:11px;font-weight:bold;">' + formatNum(item.count) + '</span>' +
+            '<div class="chart-bar" style="height:' + hPct + '%;"></div>' +
+            '<span style="font-size:11px;color:var(--text-secondary);">' + item.label + '</span>';
+          barsWrap.appendChild(col);
+        });
+
+        /* عملکرد دسته‌های پنج‌گانه */
+        var catList = document.getElementById('categoryStatsList');
+        catList.innerHTML = '';
+        Object.keys(CAT_NAMES).forEach(function(cKey) {
+          var cStat = st.byCat[cKey] || { total: 0, solved: 0 };
+          var pct = cStat.total > 0 ? Math.round((cStat.solved / cStat.total) * 100) : 0;
+          var row = document.createElement('div');
+          row.style.marginBottom = '10px';
+          row.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-bottom:4px;">' +
+            '<span>' + CAT_NAMES[cKey] + '</span><span>' + formatNum(cStat.solved) + ' موفق (' + formatNum(pct) + '٪)</span></div>' +
+            '<div class="progress-bar-wrap" style="height:8px;"><div class="progress-bar-fill" style="width:' + pct + '%;background:var(--pastel-green-strong);"></div></div>';
+          catList.appendChild(row);
+        });
+
+        /* جدول تاریخچه */
+        var hContainer = document.getElementById('historyListContainer');
+        var q = normalizePersian(document.getElementById('historySearchInput').value);
+        var catF = document.getElementById('historyCatFilter').value;
+        var sortBy = document.getElementById('historySortSelect').value;
+
+        var list = state.history.filter(function(h) {
+          if (catF !== 'all' && h.category !== catF) return false;
+          var dateStr = formatDateDisplay(h.timestamp);
+          if (q && normalizePersian(CAT_NAMES[h.category] + ' ' + dateStr).indexOf(q) === -1) return false;
+          return true;
+        });
+
+        if (sortBy === 'oldest') list.sort(function(a, b) { return new Date(a.timestamp) - new Date(b.timestamp); });
+        if (sortBy === 'xp_desc') list.sort(function(a, b) { return b.xp - a.xp; });
+        if (sortBy === 'time_asc') list.sort(function(a, b) { return a.durationSec - b.durationSec; });
+
+        hContainer.innerHTML = '';
+        if (list.length === 0) {
+          hContainer.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-secondary);">هنوز چالشی در تاریخچه ثبت نشده است.</div>';
+          return;
+        }
+
+        list.slice(0, 30).forEach(function(h) {
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border-color);gap:8px;flex-wrap:wrap;';
+          row.innerHTML = '<div><strong>' + CAT_NAMES[h.category] + '</strong> (' + DIFF_NAMES[h.difficulty] + ')' +
+            '<div style="font-size:11px;color:var(--text-secondary);">' + formatDateDisplay(h.timestamp) + ' • زمان: ' + formatNum(h.durationSec) + ' ثانیه</div></div>' +
+            '<div><span class="badge" style="background:' + (h.success ? 'var(--pastel-green)' : 'var(--danger-bg)') + ';">' +
+            (h.success ? formatNum('موفق (+' + h.xp + ' XP / +' + h.coins + ' سکه)') : 'تلاش ناموفق') + '</span></div>';
+          hContainer.appendChild(row);
+        });
+      }
+
+      function renderSettings() {
+        document.getElementById('setThemeSelect').value = state.settings.theme;
+        document.getElementById('setCalendarSelect').value = state.settings.calendar;
+        document.getElementById('setDigitsSelect').value = state.settings.digits;
+        document.getElementById('setDefaultDiffSelect').value = state.settings.defaultDifficulty;
+        document.getElementById('setSoundSelect').value = state.settings.alarmSound;
+      }
+
+      function renderAll() {
+        renderHome();
+        renderAlarms();
+        renderMyPet();
+        renderWardrobe();
+        renderShop();
+        renderPetRoom();
+        renderSeasonal();
+        renderProgress();
+        renderSettings();
+      }
+
+      /* =====================================================================
+         ۱۱. مودال افزودن و ویرایش آلارم
+         ===================================================================== */
+      var selectedAlarmDays = [];
+
+      function renderDaysButtons(containerId, targetArr) {
+        var box = document.getElementById(containerId);
+        box.innerHTML = '';
+        DAYS_LIST.forEach(function(d) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-pill' + (targetArr.indexOf(d.id) !== -1 ? ' selected' : '');
+          btn.textContent = d.short;
+          btn.title = d.full;
+          btn.addEventListener('click', function() {
+            var idx = targetArr.indexOf(d.id);
+            if (idx === -1) targetArr.push(d.id);
+            else targetArr.splice(idx, 1);
+            btn.classList.toggle('selected');
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function openAlarmModal(alarmToEdit) {
+        var modal = document.getElementById('alarmModal');
+        document.getElementById('alarmTimeErr').classList.remove('visible');
+        document.getElementById('alarmDaysErr').classList.remove('visible');
+
+        if (alarmToEdit) {
+          document.getElementById('alarmModalTitle').textContent = 'ویرایش آلارم';
+          document.getElementById('alarmEditId').value = alarmToEdit.id;
+          document.getElementById('alarmTimeInput').value = alarmToEdit.time;
+          document.getElementById('alarmTitleInput').value = alarmToEdit.title || '';
+          document.getElementById('alarmDiffSelect').value = alarmToEdit.difficulty || 'medium';
+          document.getElementById('alarmCatSelect').value = alarmToEdit.category || 'random';
+          selectedAlarmDays = (alarmToEdit.days || []).slice();
+        } else {
+          document.getElementById('alarmModalTitle').textContent = 'افزودن آلارم جدید';
+          document.getElementById('alarmEditId').value = '';
+          var nextMin = new Date(Date.now() + 60000);
+          document.getElementById('alarmTimeInput').value = String(nextMin.getHours()).padStart(2, '0') + ':' + String(nextMin.getMinutes()).padStart(2, '0');
+          document.getElementById('alarmTitleInput').value = '';
+          document.getElementById('alarmDiffSelect').value = state.settings.defaultDifficulty;
+          document.getElementById('alarmCatSelect').value = 'random';
+          selectedAlarmDays = [6, 0, 1, 2, 3];
+        }
+
+        renderDaysButtons('alarmDaysSelector', selectedAlarmDays);
+        modal.classList.add('open');
+      }
+
+      /* =====================================================================
+         ۱۲. راه‌اندازی اولیه (Onboarding)
+         ===================================================================== */
+      var obSelectedSpecies = '';
+      var obSelectedDays = [];
+
+      function initOnboardingUI() {
+        document.getElementById('onboardingLogo').innerHTML = renderAppLogoSVG(68);
+        var grid = document.getElementById('obPetGrid');
+        grid.innerHTML = '';
+
+        PET_SPECIES.forEach(function(sp) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'item-card';
+          card.style.padding = '8px';
+          card.innerHTML = '<div style="width:52px;height:52px;">' + renderPetSVG(sp.id, 'default', 'happy', {}) + '</div>' +
+            '<span style="font-size:11px;font-weight:bold;">' + sp.name + '</span>';
+          card.addEventListener('click', function() {
+            obSelectedSpecies = sp.id;
+            Array.from(grid.children).forEach(function(c) { c.classList.remove('equipped'); });
+            card.classList.add('equipped');
+            document.getElementById('obPetErr').classList.remove('visible');
+          });
+          grid.appendChild(card);
+        });
+
+        renderDaysButtons('obDaysSelector', obSelectedDays);
+      }
+
+      /* =====================================================================
+         ۱۳. خروجی CSV و JSON و بازیابی پشتیبان
+         ===================================================================== */
+      function exportHistoryCSV() {
+        var rows = [['تاریخ', 'دسته چالش', 'درجه سختی', 'نتیجه', 'زمان حل (ثانیه)', 'XP', 'سکه']];
+        state.history.forEach(function(h) {
+          rows.push([
+            formatDateDisplay(h.timestamp),
+            CAT_NAMES[h.category] || h.category,
+            DIFF_NAMES[h.difficulty] || h.difficulty,
+            h.success ? 'موفق' : 'ناموفق',
+            String(h.durationSec || 0),
+            String(h.xp || 0),
+            String(h.coins || 0)
+          ]);
+        });
+        var csvContent = '\uFEFF' + rows.map(function(r) {
+          return r.map(function(cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\n');
+
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'BrainUp_Report.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('فایل گزارش CSV با پشتیبانی کامل فارسی دانلود شد.', 'success');
+      }
+
+      function exportBackupJSON() {
+        var payload = {
+          app: 'BrainUp',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          settings: state.settings,
+          profile: state.profile,
+          alarms: state.alarms,
+          history: state.history
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'BrainUp_Backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('فایل پشتیبان JSON دانلود شد.', 'success');
+      }
+
+      function applyTheme(themeVal) {
+        var isDark = themeVal === 'dark' || (themeVal === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      }
+
+      /* =====================================================================
+         ۱۴. اتصال رویدادها و بوت برنامه
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll('.bnav-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            switchPage(btn.getAttribute('data-nav'));
+          });
+        });
+
+        document.querySelectorAll('[data-nav]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            switchPage(btn.getAttribute('data-nav'));
+          });
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+          document.getElementById('mobileDrawerModal').classList.add('open');
+        });
+        document.getElementById('closeDrawerBtn').addEventListener('click', function() {
+          document.getElementById('mobileDrawerModal').classList.remove('open');
+        });
+
+        /* تغییر سریع تم */
+        document.getElementById('quickThemeBtn').addEventListener('click', function() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          state.settings.theme = cur === 'dark' ? 'light' : 'dark';
+          applyTheme(state.settings.theme);
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+          renderSettings();
+        });
+
+        /* تعامل با حیوان در خانه و صفحه حیوان */
+        function petInteract() {
+          state.petMood = 'happy';
+          renderHome();
+          renderMyPet();
+          var box = document.getElementById('homePetCanvas');
+          box.classList.add('happy');
+          setTimeout(function() { box.classList.remove('happy'); }, 1500);
+          var msgs = [
+            state.profile.petName + ': مرسی که بهم سر زدی!',
+            state.profile.petName + ': آماده‌ام برای چالش بعدی!',
+            state.profile.petName + ': امروز کلی سکه جمع می‌کنیم!'
+          ];
+          var chosen = msgs[Math.floor(Math.random() * msgs.length)];
+          document.getElementById('myPetReactionBubble').textContent = chosen;
+          showToast(chosen);
+        }
+        document.getElementById('homePetCanvas').addEventListener('click', petInteract);
+        document.getElementById('myPetAvatar').addEventListener('click', petInteract);
+
+        document.querySelectorAll('.pet-mood-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            state.petMood = btn.getAttribute('data-mood');
+            renderMyPet();
+            renderHome();
+          });
+        });
+
+        document.getElementById('savePetNameBtn').addEventListener('click', function() {
+          var val = document.getElementById('editPetNameInput').value.trim();
+          if (val.length < 1 || val.length > 20) {
+            showToast('نام حیوان باید بین ۱ تا ۲۰ حرف باشد.', 'error');
+            return;
+          }
+          state.profile.petName = val;
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          renderAll();
+          showToast('نام حیوان ذخیره شد.', 'success');
+        });
+
+        document.getElementById('editPetColorSelect').addEventListener('change', function(e) {
+          state.profile.petColor = e.target.value;
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          renderAll();
+        });
+
+        /* پیام تصادفی خانه */
+        document.getElementById('homeRefreshQuoteBtn').addEventListener('click', function() {
+          var m = pickRandomMorningMessage();
+          document.getElementById('homeDailyQuote').textContent = '«' + m.text + '»';
+        });
+
+        /* اجرای آزمایشی چالش بیدارباش */
+        document.getElementById('homeTestChallengeBtn').addEventListener('click', function() {
+          triggerAlarmChallenge(null, true);
+        });
+
+        /* رویدادهای صفحه چالش و پیام صبحگاهی */
+        document.getElementById('chSubmitBtn').addEventListener('click', handleChallengeSubmit);
+        document.getElementById('chNewQuestionBtn').addEventListener('click', function() {
+          if (!state.activeChallenge) return;
+          var cat = state.activeChallenge.alarm ? state.activeChallenge.alarm.category : 'random';
+          var diff = state.activeChallenge.data.difficulty;
+          state.activeChallenge.data = generateChallenge(cat, diff);
+          state.activeChallenge.selectedValue = '';
+          state.activeChallenge.orderedSelection = [];
+          renderChallengeUI();
+        });
+        document.getElementById('chCancelPracticeBtn').addEventListener('click', function() {
+          if (state.activeChallenge && !state.activeChallenge.isPractice) {
+            showToast('برای خاموش کردن آلارم واقعی، چالش را حل کنید!', 'warning');
+            return;
+          }
+          stopAlarmSoundLoop();
+          if (challengeTimerInterval) clearInterval(challengeTimerInterval);
+          state.activeChallenge = null;
+          document.getElementById('challengeScreen').classList.remove('open');
+        });
+
+        document.getElementById('mmNextMsgBtn').addEventListener('click', function() {
+          var msgObj = pickRandomMorningMessage();
+          document.getElementById('mmCategoryBadge').textContent = msgObj.cat;
+          document.getElementById('mmMessageText').textContent = '«' + msgObj.text + '»';
+        });
+        document.getElementById('mmHomeBtn').addEventListener('click', function() {
+          document.getElementById('morningMessageScreen').classList.remove('open');
+          switchPage('home');
+        });
+
+        /* رویدادهای صفحه آلارم‌ها */
+        document.getElementById('openAddAlarmBtn').addEventListener('click', function() { openAlarmModal(null); });
+        document.getElementById('closeAlarmModalBtn').addEventListener('click', function() { document.getElementById('alarmModal').classList.remove('open'); });
+        document.getElementById('cancelAlarmBtn').addEventListener('click', function() { document.getElementById('alarmModal').classList.remove('open'); });
+
+        document.getElementById('alarmForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          var timeVal = document.getElementById('alarmTimeInput').value;
+          var titleVal = document.getElementById('alarmTitleInput').value.trim();
+          var diffVal = document.getElementById('alarmDiffSelect').value;
+          var catVal = document.getElementById('alarmCatSelect').value;
+          var editId = document.getElementById('alarmEditId').value;
+
+          var hasErr = false;
+          if (!timeVal) {
+            document.getElementById('alarmTimeErr').classList.add('visible');
+            hasErr = true;
+          } else {
+            document.getElementById('alarmTimeErr').classList.remove('visible');
+          }
+          if (selectedAlarmDays.length === 0) {
+            document.getElementById('alarmDaysErr').classList.add('visible');
+            hasErr = true;
+          } else {
+            document.getElementById('alarmDaysErr').classList.remove('visible');
+          }
+          if (hasErr) return;
+
+          if (editId) {
+            var target = state.alarms.find(function(x) { return x.id === editId; });
+            if (target) {
+              target.time = timeVal;
+              target.title = titleVal;
+              target.days = selectedAlarmDays.slice();
+              target.difficulty = diffVal;
+              target.category = catVal;
+            }
+          } else {
+            state.alarms.push({
+              id: 'al_' + Date.now(),
+              time: timeVal,
+              title: titleVal,
+              days: selectedAlarmDays.slice(),
+              difficulty: diffVal,
+              category: catVal,
+              enabled: true
+            });
+          }
+
+          saveToIDB(STORAGE_KEYS.ALARMS, state.alarms);
+          document.getElementById('alarmModal').classList.remove('open');
+          renderAlarms();
+          checkAlarmsTick();
+          showToast('آلارم با موفقیت ذخیره شد.', 'success');
+        });
+
+        document.getElementById('alarmSearchInput').addEventListener('input', renderAlarms);
+        document.getElementById('alarmStatusFilter').addEventListener('change', renderAlarms);
+        document.getElementById('alarmDiffFilter').addEventListener('change', renderAlarms);
+
+        document.getElementById('requestNotifBtn').addEventListener('click', function() {
+          if (!('Notification' in window)) {
+            showToast('این مرورگر از اعلان‌ها پشتیبانی نمی‌کند.', 'warning');
+            return;
+          }
+          Notification.requestPermission().then(function(perm) {
+            document.getElementById('notifStatusBadge').textContent = 'وضعیت اعلان: ' + (perm === 'granted' ? 'مجاز' : 'مسدود');
+            showToast(perm === 'granted' ? 'مجوز اعلان صادر شد.' : 'مجوز اعلان داده نشد.');
+          });
+        });
+
+        /* کمد لباس */
+        document.querySelectorAll('#wardrobeCategoryTabs .tab-chip').forEach(function(tab) {
+          tab.addEventListener('click', function() {
+            document.querySelectorAll('#wardrobeCategoryTabs .tab-chip').forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            wardrobeFilterCat = tab.getAttribute('data-wcat');
+            renderWardrobe();
+          });
+        });
+
+        document.getElementById('saveWardrobeBtn').addEventListener('click', function() {
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          showToast('ظاهر حیوان با موفقیت ذخیره شد!', 'success');
+        });
+
+        document.getElementById('resetWardrobeOutfitBtn').addEventListener('click', function() {
+          state.profile.equipped = { hat: null, glasses: null, clothes: null, accessory: null };
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          renderAll();
+          showToast('تمام آیتم‌ها برداشته شدند.');
+        });
+
+        /* فروشگاه */
+        document.querySelectorAll('#shopCategoryTabs .tab-chip').forEach(function(tab) {
+          tab.addEventListener('click', function() {
+            document.querySelectorAll('#shopCategoryTabs .tab-chip').forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            shopFilterCat = tab.getAttribute('data-scat');
+            renderShop();
+          });
+        });
+        document.getElementById('shopSearchInput').addEventListener('input', renderShop);
+        document.getElementById('shopStatusFilter').addEventListener('change', renderShop);
+        document.getElementById('shopSortSelect').addEventListener('change', renderShop);
+
+        /* اتاق حیوان */
+        document.getElementById('saveRoomBtn').addEventListener('click', function() {
+          state.profile.room.wall = document.getElementById('roomWallSelect').value;
+          state.profile.room.furniture = document.getElementById('roomFurnitureSelect').value;
+          state.profile.room.decor = document.getElementById('roomDecorSelect').value;
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          renderAll();
+          showToast('تغییرات اتاق حیوان ذخیره شد!', 'success');
+        });
+
+        /* آمار و تاریخچه */
+        document.getElementById('historySearchInput').addEventListener('input', renderProgress);
+        document.getElementById('historyCatFilter').addEventListener('change', renderProgress);
+        document.getElementById('historySortSelect').addEventListener('change', renderProgress);
+        document.getElementById('exportCsvBtn').addEventListener('click', exportHistoryCSV);
+        document.getElementById('printReportBtn').addEventListener('click', function() { window.print(); });
+
+        /* تنظیمات */
+        document.getElementById('setThemeSelect').addEventListener('change', function(e) {
+          state.settings.theme = e.target.value;
+          applyTheme(state.settings.theme);
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+        });
+        document.getElementById('setCalendarSelect').addEventListener('change', function(e) {
+          state.settings.calendar = e.target.value;
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+          renderAll();
+        });
+        document.getElementById('setDigitsSelect').addEventListener('change', function(e) {
+          state.settings.digits = e.target.value;
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+          renderAll();
+        });
+        document.getElementById('setDefaultDiffSelect').addEventListener('change', function(e) {
+          state.settings.defaultDifficulty = e.target.value;
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+        });
+        document.getElementById('setSoundSelect').addEventListener('change', function(e) {
+          state.settings.alarmSound = e.target.value;
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+        });
+        document.getElementById('testSoundBtn').addEventListener('click', function() {
+          playToneOnce(state.settings.alarmSound);
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJSON);
+        document.getElementById('importJsonInput').addEventListener('change', function(e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function(ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              if (!parsed || parsed.app !== 'BrainUp' || !parsed.profile) {
+                showToast('ساختار فایل پشتیبان معتبر نیست.', 'error');
+                return;
+              }
+              state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings || {});
+              state.profile = Object.assign({}, DEFAULT_PROFILE, parsed.profile);
+              state.alarms = Array.isArray(parsed.alarms) ? parsed.alarms : [];
+              state.history = Array.isArray(parsed.history) ? parsed.history : [];
+
+              saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+              saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+              saveToIDB(STORAGE_KEYS.ALARMS, state.alarms);
+              saveToIDB(STORAGE_KEYS.HISTORY, state.history);
+              applyTheme(state.settings.theme);
+              renderAll();
+              showToast('اطلاعات با موفقیت بازیابی شد!', 'success');
+            } catch (err) {
+              showToast('خطا در خواندن فایل JSON.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('loadDemoDataBtn').addEventListener('click', function() {
+          askConfirm('بارگذاری داده‌های نمونه', 'آیا مایل هستید چند سابقه چالش نمونه و ۱۰۰ سکه آزمایشی برای بررسی نمودارها و فروشگاه اضافه شود؟').then(function(ok) {
+            if (!ok) return;
+            var cats = ['memory', 'logic', 'math', 'focus', 'puzzle'];
+            for (var i = 0; i < 6; i++) {
+              var d = new Date();
+              d.setDate(d.getDate() - i);
+              state.history.push({
+                id: 'demo_' + Date.now() + '_' + i,
+                timestamp: d.toISOString(),
+                dateKey: getTodayKey(d),
+                category: cats[i % cats.length],
+                difficulty: 'medium',
+                success: true,
+                durationSec: 12 + i * 2,
+                xp: 20,
+                coins: 10
+              });
+            }
+            state.profile.xp += 120;
+            state.profile.coins += 100;
+            state.profile.totalCoinsEarned += 100;
+            saveToIDB(STORAGE_KEYS.HISTORY, state.history);
+            saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+            renderAll();
+            showToast('داده‌های نمونه با موفقیت اضافه شدند.', 'success');
+          });
+        });
+
+        document.getElementById('resetAppBtn').addEventListener('click', function() {
+          askConfirm('بازنشانی کامل برنامه', 'تمام آلارم‌ها، سکه‌ها، سطح و تاریخچه شما پاک خواهد شد. آیا مطمئن هستید؟').then(function(ok) {
+            if (!ok) return;
+            localStorage.clear();
+            if (idbInstance) {
+              try {
+                var tx = idbInstance.transaction(DB_STORE, 'readwrite');
+                tx.objectStore(DB_STORE).clear();
+              } catch (e) {}
+            }
+            location.reload();
+          });
+        });
+
+        /* فرم Onboarding */
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          var uName = document.getElementById('obUserName').value.trim();
+          var pName = document.getElementById('obPetName').value.trim();
+          var pColor = document.getElementById('obPetColor').value;
+          var alTime = document.getElementById('obAlarmTime').value;
+          var diff = document.getElementById('obDifficulty').value;
+          var cal = document.getElementById('obCalendar').value;
+          var dig = document.getElementById('obDigits').value;
+
+          var valid = true;
+          if (!obSelectedSpecies) {
+            document.getElementById('obPetErr').classList.add('visible');
+            valid = false;
+          }
+          if (pName.length < 1 || pName.length > 20) {
+            document.getElementById('obPetNameErr').classList.add('visible');
+            valid = false;
+          } else {
+            document.getElementById('obPetNameErr').classList.remove('visible');
+          }
+          if (alTime && obSelectedDays.length === 0) {
+            document.getElementById('obDaysErr').classList.add('visible');
+            valid = false;
+          } else {
+            document.getElementById('obDaysErr').classList.remove('visible');
+          }
+          if (!valid) return;
+
+          state.profile.onboarded = true;
+          state.profile.userName = uName;
+          state.profile.petSpecies = obSelectedSpecies;
+          state.profile.petName = pName;
+          state.profile.petColor = pColor;
+
+          state.settings.defaultDifficulty = diff;
+          state.settings.calendar = cal;
+          state.settings.digits = dig;
+
+          if (alTime) {
+            state.alarms.push({
+              id: 'al_' + Date.now(),
+              time: alTime,
+              title: 'بیدارباش صبحگاهی',
+              days: obSelectedDays.slice(),
+              difficulty: diff,
+              category: 'random',
+              enabled: true
+            });
+          }
+
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          saveToIDB(STORAGE_KEYS.SETTINGS, state.settings);
+          saveToIDB(STORAGE_KEYS.ALARMS, state.alarms);
+
+          document.getElementById('onboardingScreen').classList.remove('open');
+          renderAll();
+          checkAlarmsTick();
+          showToast('خوش آمدید! همراه شما ' + pName + ' آماده است.', 'success');
+        });
+
+        document.getElementById('obSkipBtn').addEventListener('click', function() {
+          state.profile.onboarded = true;
+          saveToIDB(STORAGE_KEYS.PROFILE, state.profile);
+          document.getElementById('onboardingScreen').classList.remove('open');
+          renderAll();
+          showToast('با تنظیمات پیش‌فرض وارد شدید.');
+        });
+      }
+
+      /* آغاز اجرای برنامه */
+      window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('sidebarLogo').innerHTML = renderAppLogoSVG(42);
+        renderNavigation();
+        initOnboardingUI();
+        bindEvents();
+
+        openIndexedDB().then(function() {
+          return Promise.all([
+            loadFromIDB(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS),
+            loadFromIDB(STORAGE_KEYS.PROFILE, DEFAULT_PROFILE),
+            loadFromIDB(STORAGE_KEYS.ALARMS, []),
+            loadFromIDB(STORAGE_KEYS.HISTORY, []),
+            loadFromIDB(STORAGE_KEYS.RECENT_MSGS, [])
+          ]);
+        }).then(function(results) {
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, results[0]);
+          state.profile = Object.assign({}, DEFAULT_PROFILE, results[1]);
+          state.alarms = Array.isArray(results[2]) ? results[2] : [];
+          state.history = Array.isArray(results[3]) ? results[3] : [];
+          state.recentMsgIds = Array.isArray(results[4]) ? results[4] : [];
+
+          applyTheme(state.settings.theme);
+
+          if ('Notification' in window) {
+            var perm = Notification.permission;
+            document.getElementById('notifStatusBadge').textContent = 'وضعیت اعلان: ' + (perm === 'granted' ? 'مجاز' : (perm === 'denied' ? 'مسدود' : 'در انتظار مجوز'));
+          }
+
+          if (!state.profile.onboarded) {
+            document.getElementById('onboardingScreen').classList.add('open');
+          }
+
+          renderAll();
+          checkAlarmsTick();
+          setInterval(checkAlarmsTick, 2000);
+        });
+      });
+    })();
+  </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function (registration) {
+        console.log("Brain Up PWA registered:", registration);
+      })
+      .catch(function (error) {
+        console.error("PWA registration failed:", error);
+      });
+  });
+}
+</script>
+</body>
+</html>
